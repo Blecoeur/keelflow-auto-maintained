@@ -13,6 +13,7 @@
     "update_timeout_minutes": 60,
     "pause_for_critical": false,
     "publish_status": true,
+    "pr_report": true,
     "repair": {
         "workflow": "autorepo-repair.yml",
         "rules": [
