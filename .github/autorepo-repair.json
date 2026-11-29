@@ -12,6 +12,6 @@
     ],
     "max_attempts": 2,
     "max_tokens": 0,
-    "timeout_seconds": 0,
+    "timeout_seconds": 1500,
     "budget_cents": 300
 }
