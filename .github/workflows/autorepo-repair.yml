@@ -49,7 +49,7 @@ jobs:
             VIBE_SYSTEM_PROMPT_ID: minimal
             VIBE_DISABLED_TOOLS: '["web_search","web_fetch","task","skill","todo","ask_user_question","git_bash","experimental_bash","windows_shell"]'
         steps:
-            - uses: Blecoeur/autorepo/repair@c41e16470ead68c656f2bb1e02af3e9ab167a178
+            - uses: Blecoeur/autorepo/repair@76d5af3b8afd3292c027cb7fc06dc0352739108a
               id: repair
               with:
                   pr: ${{ inputs.pr }}
