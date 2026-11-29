@@ -43,14 +43,30 @@ jobs:
     propose:
         if: github.ref == 'refs/heads/main' && vars.AUTOREPO_REPAIR_ENABLED == 'true' && inputs.confirmed
         runs-on: ubuntu-latest
-        timeout-minutes: 30
+        timeout-minutes: 60
         environment: autorepo-repair
         env:
             VIBE_SYSTEM_PROMPT_ID: minimal
             VIBE_DISABLED_TOOLS: '["web_search","web_fetch","task","skill","todo","ask_user_question","git_bash","experimental_bash","windows_shell"]'
             VIBE_ACTIVE_MODEL: zai-glm-5-3
         steps:
-            - uses: Blecoeur/autorepo/repair@76d5af3b8afd3292c027cb7fc06dc0352739108a
+            - name: Declare the active repair model so the agent does not silently fall back
+              run: |
+                  mkdir -p "$HOME/.vibe"
+                  cat > "$HOME/.vibe/config.toml" <<'EOF'
+                  active_model = "zai-glm-5-3"
+
+                  [[models]]
+                  name = "zai-glm-5-3"
+                  provider = "mistral"
+                  alias = "zai-glm-5-3"
+                  display_name = "Z.ai GLM 5.3"
+                  max_context_length = 1000000
+                  input_price = 1.4
+                  output_price = 4.4
+                  cached_input_price = 0.14
+                  EOF
+            - uses: Blecoeur/autorepo/repair@d20371b663284395726f14a932c6a3a83bb8c39a
               id: repair
               with:
                   pr: ${{ inputs.pr }}
