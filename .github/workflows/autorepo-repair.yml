@@ -48,6 +48,7 @@ jobs:
         env:
             VIBE_SYSTEM_PROMPT_ID: minimal
             VIBE_DISABLED_TOOLS: '["web_search","web_fetch","task","skill","todo","ask_user_question","git_bash","experimental_bash","windows_shell"]'
+            VIBE_ACTIVE_MODEL: zai-glm-5-3
         steps:
             - uses: Blecoeur/autorepo/repair@76d5af3b8afd3292c027cb7fc06dc0352739108a
               id: repair
