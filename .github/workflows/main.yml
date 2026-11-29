@@ -46,7 +46,7 @@ jobs:
             contents: read
             pull-requests: read
         steps:
-            - uses: Blecoeur/autorepo/validate@d20371b663284395726f14a932c6a3a83bb8c39a
+            - uses: Blecoeur/autorepo/validate@363b4055f50747324605a89490e37b3c08964356
               with:
                   branch: main
                   pr: ${{ inputs.pr }}
