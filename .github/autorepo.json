@@ -47,6 +47,7 @@
                 "paths": "packages package.json pnpm-lock.yaml",
                 "diagnosis": "pnpm test fails on the candidate head after the dependency update (reproduced failing unit tests). Update call sites and expectations to the new dependency behavior without removing coverage. The run has a tight cumulative token budget: do not read files larger than 100 KB (pnpm-lock.yaml is about 1.5 MB) and avoid repo-wide searches; read only the small source files named in the CI log."
             }
-        ]
+        ],
+        "max_attempts": 2
     }
 }
