@@ -43,6 +43,6 @@ jobs:
                   private-key: ${{ secrets.AUTOREPO_ALERTS_APP_PRIVATE_KEY }}
                   permission-vulnerability-alerts: read
             - name: Reconcile maintenance backlog
-              uses: Blecoeur/autorepo@363b4055f50747324605a89490e37b3c08964356
+              uses: Blecoeur/autorepo@3024207defb0542c677174646b98a92b6b85a4f1
               with:
                   alerts-token: ${{ steps.alerts.outputs.token }}
