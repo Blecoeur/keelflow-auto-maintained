@@ -138,7 +138,7 @@ jobs:
                   git add -A
                   git commit -m "Apply the Autorepo repair for #${REPAIR_PR}"
                   git fetch origin "$BRANCH" || true
-                  git push origin HEAD:refs/heads/"$BRANCH" --force-with-lease="refs/heads/${BRANCH}:"
+                  git push origin HEAD:refs/heads/"$BRANCH" --force-with-lease="$BRANCH"
                   cat > /tmp/body.md <<BODY
                   Applied the Autorepo-generated repair patch for #${REPAIR_PR} (validation run: ${VALIDATION_RUN}).
 
