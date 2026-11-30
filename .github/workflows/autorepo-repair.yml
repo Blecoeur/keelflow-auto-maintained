@@ -66,7 +66,7 @@ jobs:
                   output_price = 4.4
                   cached_input_price = 0.14
                   EOF
-            - uses: Blecoeur/autorepo/repair@3024207defb0542c677174646b98a92b6b85a4f1
+            - uses: Blecoeur/autorepo/repair@edab277782c7aecf96d7c20df88ddbb31f29aa62
               id: repair
               with:
                   pr: ${{ inputs.pr }}
