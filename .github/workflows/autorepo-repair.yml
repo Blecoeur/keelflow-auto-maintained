@@ -149,5 +149,15 @@ jobs:
                   gh pr create --head "$BRANCH" --base main \
                       --title "Apply the Autorepo repair for #${REPAIR_PR}" \
                       --body-file /tmp/body.md \
-                      || echo "Proposal PR already exists for $BRANCH"
-                  gh pr merge "$BRANCH" --squash --auto --delete-branch
+                      || echo "Proposal PR already exists or creation was denied for $BRANCH"
+                  if ! gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+                      echo "No proposal PR exists for $BRANCH: PR creation was denied."
+                      echo "Fix: set the AUTOREPO_ALERTS_APP_CLIENT_ID repository variable to an installed GitHub App client ID, or enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General > Workflow permissions."
+                      exit 1
+                  fi
+                  if [ -n "${{ steps.app.outputs.app-slug }}" ]; then
+                      gh pr merge "$BRANCH" --squash --auto --delete-branch
+                  else
+                      gh workflow run main.yml --ref "$BRANCH" || true
+                      gh pr merge "$BRANCH" --squash --auto --delete-branch || true
+                  fi
