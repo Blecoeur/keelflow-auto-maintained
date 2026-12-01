@@ -43,8 +43,9 @@ PR CI remains active. The weekly maintenance release schedule is disabled.
 The **Propose an Autorepo repair** workflow accepts a reproduced dependency
 incompatibility, the matching failed validation run, the exact Dependabot
 head, and selected application source paths. A successful proposal produces
-a patch with provenance and token usage. Review the patch and open a repair
-PR for ordinary Keelflow CI.
+a patch with provenance and token usage, applies it directly on the original
+PR branch, comments on the PR, and arms auto-merge: the PR merges itself when
+CI passes.
 
 Enable `AUTOREPO_REPAIR_ENABLED=true` after the upstream Linux isolation
 test passes. Configure a dedicated `MISTRAL_API_KEY` in the

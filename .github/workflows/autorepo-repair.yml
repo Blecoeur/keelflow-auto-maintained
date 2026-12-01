@@ -113,7 +113,7 @@ jobs:
               with:
                   name: repair-pr-${{ inputs.pr }}-${{ github.run_attempt }}
                   path: patch
-            - name: Apply the patch and open the auto-merging proposal PR
+            - name: Apply the patch on the original PR branch and enable auto-merge
               env:
                   GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
                   REPAIR_PR: ${{ inputs.pr }}
@@ -121,7 +121,11 @@ jobs:
                   VALIDATION_RUN: ${{ inputs.validation_run }}
               run: |
                   set -euo pipefail
-                  BRANCH="autorepo/repair-pr-${REPAIR_PR}"
+                  PR_BRANCH=$(gh pr view "$REPAIR_PR" --json state,headRefName --jq 'select(.state == "open") | .headRefName')
+                  if [ -z "$PR_BRANCH" ]; then
+                      echo "PR #$REPAIR_PR is not open: nothing to repair in place."
+                      exit 1
+                  fi
                   cd candidate
                   if [ -n "${{ steps.app.outputs.app-slug }}" ]; then
                       BOT_LOGIN="${{ steps.app.outputs.app-slug }}[bot]"
@@ -133,31 +137,15 @@ jobs:
                   git config user.name "$BOT_LOGIN"
                   git config user.email "${BOT_ID}+${BOT_LOGIN}@users.noreply.github.com"
                   git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-                  git checkout -B "$BRANCH"
                   git apply --3way "$GITHUB_WORKSPACE/patch/repair.patch"
                   git add -A
                   git commit -m "Apply the Autorepo repair for #${REPAIR_PR}"
-                  git fetch origin "$BRANCH" || true
-                  git push origin HEAD:refs/heads/"$BRANCH" --force-with-lease="$BRANCH"
-                  cat > /tmp/body.md <<BODY
-                  Applied the Autorepo-generated repair patch for #${REPAIR_PR} (validation run: ${VALIDATION_RUN}).
-
-                  - Supersedes #${REPAIR_PR}: the dependency bump plus the compatibility fix, as one change.
-                  - Auto-merge is enabled: this PR merges itself when CI passes.
-
-                  BODY
-                  gh pr create --head "$BRANCH" --base main \
-                      --title "Apply the Autorepo repair for #${REPAIR_PR}" \
-                      --body-file /tmp/body.md \
-                      || echo "Proposal PR already exists or creation was denied for $BRANCH"
-                  if ! gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-                      echo "No proposal PR exists for $BRANCH: PR creation was denied."
-                      echo "Fix: set the AUTOREPO_ALERTS_APP_CLIENT_ID repository variable to an installed GitHub App client ID, or enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions > General > Workflow permissions."
-                      exit 1
-                  fi
+                  git fetch origin "$PR_BRANCH"
+                  git push origin HEAD:refs/heads/"$PR_BRANCH" --force-with-lease="$PR_BRANCH"
+                  gh pr comment "$REPAIR_PR" --body "Applied the Autorepo-generated repair patch (validation run: ${VALIDATION_RUN}). Auto-merge is enabled: this PR merges itself when CI passes."
                   if [ -n "${{ steps.app.outputs.app-slug }}" ]; then
-                      gh pr merge "$BRANCH" --squash --auto --delete-branch
+                      gh pr merge "$REPAIR_PR" --squash --auto --delete-branch
                   else
-                      gh workflow run main.yml --ref "$BRANCH" || true
-                      gh pr merge "$BRANCH" --squash --auto --delete-branch || true
+                      gh workflow run main.yml --ref "$PR_BRANCH" || true
+                      gh pr merge "$REPAIR_PR" --squash --auto --delete-branch || true
                   fi
