@@ -124,7 +124,7 @@ class Epub_DocumentLoaders implements INode {
                     if (!file) continue
                     const fileData = await getFileFromStorage(file, orgId, chatflowid)
                     const tempFilePath = path.join(tempDir, `${Date.now()}_${file}`)
-                    fs.writeFileSync(tempFilePath, fileData)
+                    fs.writeFileSync(tempFilePath, new Uint8Array(fileData))
                     await this.extractDocs(usage, tempFilePath, textSplitter, docs)
                 }
             } else {
@@ -136,7 +136,7 @@ class Epub_DocumentLoaders implements INode {
                     splitDataURI.pop()
                     const fileBuffer = Buffer.from(splitDataURI.pop() || '', 'base64')
                     const tempFilePath = path.join(tempDir, `${Date.now()}_epub_file.epub`)
-                    fs.writeFileSync(tempFilePath, fileBuffer)
+                    fs.writeFileSync(tempFilePath, new Uint8Array(fileBuffer))
                     await this.extractDocs(usage, tempFilePath, textSplitter, docs)
                 }
             }

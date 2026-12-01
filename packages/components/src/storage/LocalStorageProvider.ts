@@ -38,7 +38,7 @@ export class LocalStorageProvider extends BaseStorageProvider {
         const sanitizedFilename = this.sanitizeFilename(filename)
 
         const filePath = path.join(dir, sanitizedFilename)
-        fs.writeFileSync(filePath, bf)
+        fs.writeFileSync(filePath, new Uint8Array(bf))
         fileNames.push(sanitizedFilename)
 
         const totalSize = await this.getStorageSize(orgId)
@@ -58,7 +58,7 @@ export class LocalStorageProvider extends BaseStorageProvider {
         }
         const sanitizedFilename = this.sanitizeFilename(fileName)
         const filePath = path.join(dir, sanitizedFilename)
-        fs.writeFileSync(filePath, bf)
+        fs.writeFileSync(filePath, new Uint8Array(bf))
         fileNames.push(sanitizedFilename)
 
         const totalSize = await this.getStorageSize(paths[0])
@@ -72,7 +72,7 @@ export class LocalStorageProvider extends BaseStorageProvider {
         }
         const sanitizedFilename = this.sanitizeFilename(fileName)
         const filePath = path.join(dir, sanitizedFilename)
-        fs.writeFileSync(filePath, bf)
+        fs.writeFileSync(filePath, new Uint8Array(bf))
 
         const totalSize = await this.getStorageSize(paths[0])
         return { path: 'FILE-STORAGE::' + sanitizedFilename, totalSize: totalSize / 1024 / 1024 }

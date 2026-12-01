@@ -125,7 +125,7 @@ class Docx_DocumentLoaders implements INode {
                 const splitDataURI = file.split(',')
                 splitDataURI.pop()
                 const bf = Buffer.from(splitDataURI.pop() || '', 'base64')
-                const blob = new Blob([bf])
+                const blob = new Blob([new Uint8Array(bf)])
                 const loader = new DocxLoader(blob)
 
                 if (textSplitter) {

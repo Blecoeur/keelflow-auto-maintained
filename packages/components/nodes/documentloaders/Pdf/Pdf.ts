@@ -128,7 +128,7 @@ class Pdf_DocumentLoaders implements INode {
             for (const file of files) {
                 if (!file) continue
                 const fileData = await getFileFromStorage(file, orgId, chatflowid)
-                const bf = Buffer.from(fileData)
+                const bf = Buffer.from(new Uint8Array(fileData))
                 await this.extractDocs(usage, bf, legacyBuild, textSplitter, docs)
             }
         } else {

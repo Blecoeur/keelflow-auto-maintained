@@ -170,7 +170,7 @@ const processStreamWithRateLimit = async (
 
     stream.on('data', (chunk) => {
         if (!abortController.signal.aborted) {
-            buffer = Buffer.concat([buffer, Buffer.from(chunk)])
+            buffer = Buffer.concat([new Uint8Array(buffer), new Uint8Array(Buffer.from(chunk))])
         }
     })
 

@@ -699,7 +699,7 @@ class GoogleDrive_DocumentLoaders implements INode {
         const tempFileName = `gdrive_${Date.now()}_${Math.random().toString(36).substring(7)}${extension}`
         const tempFilePath = path.join(tempDir, tempFileName)
 
-        fs.writeFileSync(tempFilePath, buffer)
+        fs.writeFileSync(tempFilePath, new Uint8Array(buffer))
         return tempFilePath
     }
 
