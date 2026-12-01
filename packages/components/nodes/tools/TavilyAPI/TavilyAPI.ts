@@ -187,7 +187,7 @@ class TavilyAPI_Tools implements INode {
         if (includeDomains) config.includeDomains = includeDomains.split(',').map((d) => d.trim())
         if (excludeDomains) config.excludeDomains = excludeDomains.split(',').map((d) => d.trim())
 
-        return new TavilySearch(config)
+        return new (TavilySearch as any)(config)
     }
 }
 
