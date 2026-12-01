@@ -640,7 +640,7 @@ class S3_DocumentLoaders implements INode {
 
                 if (response.Body instanceof Readable) {
                     response.Body.on('data', (chunk: Buffer) => chunks.push(chunk))
-                    response.Body.on('end', () => resolve(Buffer.concat(chunks)))
+                    response.Body.on('end', () => resolve(Buffer.concat(chunks.map((chunk) => new Uint8Array(chunk)))))
                     response.Body.on('error', reject)
                 } else {
                     reject(new Error('Response body is not a readable stream.'))
@@ -772,7 +772,7 @@ class S3_DocumentLoaders implements INode {
 
                         if (response.Body instanceof Readable) {
                             response.Body.on('data', (chunk: Buffer) => chunks.push(chunk))
-                            response.Body.on('end', () => resolve(Buffer.concat(chunks)))
+                            response.Body.on('end', () => resolve(Buffer.concat(chunks.map((chunk) => new Uint8Array(chunk)))))
                             response.Body.on('error', reject)
                         } else {
                             reject(new Error('Response body is not a readable stream.'))
@@ -781,7 +781,7 @@ class S3_DocumentLoaders implements INode {
 
                     fsDefault.mkdirSync(path.dirname(filePath), { recursive: true })
 
-                    fsDefault.writeFileSync(filePath, objectData)
+                    fsDefault.writeFileSync(filePath, new Uint8Array(objectData))
                 } catch (e: any) {
                     throw new Error(`Failed to download file ${keyName} from S3 bucket ${bucketName}: ${e.message}`)
                 }
@@ -1017,7 +1017,7 @@ class S3_DocumentLoaders implements INode {
         const tempFileName = `s3_${Date.now()}_${Math.random().toString(36).substring(7)}${extension}`
         const tempFilePath = path.join(tempDir, tempFileName)
 
-        fsDefault.writeFileSync(tempFilePath, buffer)
+        fsDefault.writeFileSync(tempFilePath, new Uint8Array(buffer))
         return tempFilePath
     }
 }
