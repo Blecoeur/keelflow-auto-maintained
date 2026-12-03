@@ -49,5 +49,21 @@
             }
         ],
         "max_attempts": 2
+    },
+    "merge": {
+        "method": "squash",
+        "required_checks": [
+            "Lint, build and unit tests",
+            "Sign-in and API keys (SQLite)",
+            "Sign-in and API keys (Postgres)",
+            "Sign-in and API keys (MySQL)",
+            "Sign-in and API keys (MariaDB)",
+            "Upgrade from Flowise 3.1.4 (SQLite)",
+            "analyze",
+            "maintenance-policy / maintenance-policy"
+        ],
+        "lockfiles": [
+            "pnpm-lock.yaml"
+        ]
     }
 }
