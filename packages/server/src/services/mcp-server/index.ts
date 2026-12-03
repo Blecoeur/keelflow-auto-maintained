@@ -240,8 +240,8 @@ const getChatflowByIdAndVerifyToken = async (chatflowId: string, token: string):
         }
 
         // Constant-time comparison to prevent timing attacks
-        const storedBuffer = Buffer.from(config.token, 'utf8')
-        const providedBuffer = Buffer.from(token, 'utf8')
+        const storedBuffer = new Uint8Array(Buffer.from(config.token, 'utf8'))
+        const providedBuffer = new Uint8Array(Buffer.from(token, 'utf8'))
         if (storedBuffer.length !== providedBuffer.length || !crypto.timingSafeEqual(storedBuffer, providedBuffer)) {
             throw new InternalFlowiseError(StatusCodes.UNAUTHORIZED, 'Invalid token')
         }

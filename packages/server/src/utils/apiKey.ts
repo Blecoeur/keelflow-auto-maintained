@@ -28,6 +28,6 @@ export const generateSecretHash = (apiKey: string): string => {
  */
 export const compareKeys = (storedKey: string, suppliedKey: string): boolean => {
     const [hashedPassword, salt] = storedKey.split('.')
-    const buffer = scryptSync(suppliedKey, salt, 64) as Buffer
-    return timingSafeEqual(Buffer.from(hashedPassword, 'hex'), buffer)
+    const buffer = new Uint8Array(scryptSync(suppliedKey, salt, 64))
+    return timingSafeEqual(new Uint8Array(Buffer.from(hashedPassword, 'hex')), buffer)
 }
