@@ -3,15 +3,14 @@ updates:
     - package-ecosystem: npm
       directory: '/'
       schedule:
-          interval: weekly
-          day: monday
+          interval: daily
       cooldown:
-          default-days: 1
+          default-days: 3
       rebase-strategy: disabled
-      open-pull-requests-limit: 5
-      # Semver majors are NOT ignored and NOT needs-human: they flow through
-      # the ordinary path (auto-merge on green CI, in-place repair if they
-      # break it). Only the known-incompatible mistralai minor stays ignored.
+      open-pull-requests-limit: 15
+      # Semver majors are NOT ignored and NOT supervised-only: they flow
+      # through the ordinary path (auto-merge on green CI, in-place repair if
+      # they break it). Only the known-incompatible mistralai minor stays ignored.
       ignore:
           # @langchain/mistralai 1.2.x requires @langchain/core >= 1.2.
           - dependency-name: '@langchain/mistralai'
@@ -36,10 +35,10 @@ updates:
     - package-ecosystem: github-actions
       directory: '/'
       schedule:
-          interval: weekly
-          day: monday
+          interval: daily
       cooldown:
-          default-days: 1
+          default-days: 3
+      open-pull-requests-limit: 15
       groups:
           security:
               applies-to: security-updates
@@ -52,10 +51,10 @@ updates:
     - package-ecosystem: docker
       directories: ['/', '/docker']
       schedule:
-          interval: weekly
-          day: monday
+          interval: daily
       cooldown:
-          default-days: 1
+          default-days: 3
+      open-pull-requests-limit: 15
       groups:
           security:
               applies-to: security-updates
