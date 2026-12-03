@@ -106,7 +106,7 @@
         "@langchain/classic": "1.0.62",
         "@langchain/cloudflare": "1.0.1",
         "@langchain/cohere": "1.0.2",
-        "@langchain/community": "1.1.29",
+        "@langchain/community": "1.1.18",
         "@langchain/core": "1.1.20",
         "@langchain/deepseek": "1.0.9",
         "@langchain/exa": "1.0.2",
