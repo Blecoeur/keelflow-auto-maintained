@@ -25,6 +25,10 @@ on:
                 description: Reproduced compatibility error with credentials removed
                 type: string
                 required: true
+            verify:
+                description: Exact verification command(s), one per line, the repair must pass
+                type: string
+                required: false
             confirmed:
                 description: The failure is a reproduced dependency incompatibility
                 type: boolean
@@ -66,7 +70,7 @@ jobs:
                   output_price = 4.4
                   cached_input_price = 0.14
                   EOF
-            - uses: Blecoeur/autorepo/repair@8c61bfcce4e921c59f170ffbbbd61fa2b9f2c44f
+            - uses: Blecoeur/autorepo/repair@be7c92ca827d071bf080ccbe5b14d33b884163b9
               id: repair
               with:
                   pr: ${{ inputs.pr }}
@@ -74,6 +78,7 @@ jobs:
                   validation-run: ${{ inputs.validation_run }}
                   paths: ${{ inputs.paths }}
                   diagnosis: ${{ inputs.diagnosis }}
+                  verify: ${{ inputs.verify }}
                   confirmed: ${{ inputs.confirmed }}
                   repairable-jobs: |
                       Lint, build and unit tests
@@ -102,7 +107,7 @@ jobs:
                   name: repair-pr-${{ inputs.pr }}-${{ github.run_attempt }}
                   path: patch
             - name: Apply the patch in place on the original PR branch (no repair PR)
-              uses: Blecoeur/autorepo/apply@8c61bfcce4e921c59f170ffbbbd61fa2b9f2c44f
+              uses: Blecoeur/autorepo/apply@be7c92ca827d071bf080ccbe5b14d33b884163b9
               with:
                   pr: ${{ inputs.pr }}
                   head: ${{ inputs.head }}
