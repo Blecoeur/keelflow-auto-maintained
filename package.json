@@ -161,7 +161,7 @@
             "ws": "8.21.3",
             "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
             "@xmldom/xmldom": "^0.8.15",
-            "zod": "4.6.6",
+            "zod": "4.6.7",
             "@brave/brave-search-mcp-server>zod": "4.6.7",
             "follow-redirects": ">=1.16.2"
         }
