@@ -33,6 +33,11 @@ on:
                 description: The failure is a reproduced dependency incompatibility
                 type: boolean
                 required: true
+            advisories:
+                description: Comma-separated GHSA IDs the update must resolve
+                type: string
+                required: false
+                default: ''
 
 permissions:
     actions: read
@@ -70,7 +75,7 @@ jobs:
                   output_price = 4.4
                   cached_input_price = 0.14
                   EOF
-            - uses: Blecoeur/autorepo/repair@46c675c9de85e54da6811c313bf0fbe4443f3187
+            - uses: Blecoeur/autorepo/repair@80ae1ee5770f34db3c78ba2fae160e8724c28c5a
               id: repair
               with:
                   pr: ${{ inputs.pr }}
@@ -80,6 +85,7 @@ jobs:
                   diagnosis: ${{ inputs.diagnosis }}
                   verify: ${{ inputs.verify }}
                   confirmed: ${{ inputs.confirmed }}
+                  advisories: ${{ inputs.advisories }}
                   repairable-jobs: |
                       Lint, build and unit tests
                       dependency-audit
@@ -107,7 +113,7 @@ jobs:
                   name: repair-pr-${{ inputs.pr }}-${{ github.run_attempt }}
                   path: patch
             - name: Apply the patch in place on the original PR branch (no repair PR)
-              uses: Blecoeur/autorepo/apply@46c675c9de85e54da6811c313bf0fbe4443f3187
+              uses: Blecoeur/autorepo/apply@80ae1ee5770f34db3c78ba2fae160e8724c28c5a
               with:
                   pr: ${{ inputs.pr }}
                   head: ${{ inputs.head }}
