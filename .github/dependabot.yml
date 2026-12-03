@@ -8,9 +8,10 @@ updates:
           default-days: 3
       rebase-strategy: disabled
       open-pull-requests-limit: 15
+      # Semver majors are NOT ignored and NOT supervised-only: they flow
+      # through the ordinary path (auto-merge on green CI, in-place repair if
+      # they break it). Only the known-incompatible mistralai minor stays ignored.
       ignore:
-          - dependency-name: '*'
-            update-types: ['version-update:semver-major']
           # @langchain/mistralai 1.2.x requires @langchain/core >= 1.2.
           - dependency-name: '@langchain/mistralai'
             update-types: ['version-update:semver-minor']
@@ -38,9 +39,6 @@ updates:
       cooldown:
           default-days: 3
       open-pull-requests-limit: 15
-      ignore:
-          - dependency-name: '*'
-            update-types: ['version-update:semver-major']
       groups:
           security:
               applies-to: security-updates
@@ -57,9 +55,6 @@ updates:
       cooldown:
           default-days: 3
       open-pull-requests-limit: 15
-      ignore:
-          - dependency-name: '*'
-            update-types: ['version-update:semver-major']
       groups:
           security:
               applies-to: security-updates
