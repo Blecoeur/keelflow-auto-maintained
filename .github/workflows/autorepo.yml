@@ -1,12 +1,8 @@
 name: Autorepo
 on:
-    pull_request_target:
-        branches: [main]
-        types: [opened, reopened, synchronize, ready_for_review, closed]
     workflow_run:
         workflows: [CI, Propose an Autorepo repair]
         types: [completed]
-        branches: [main]
     push:
         branches: [main]
     schedule:
@@ -27,10 +23,7 @@ jobs:
     reconcile:
         if: >-
             github.event_name == 'workflow_dispatch' ||
-            (vars.AUTOREPO_AUTOMATIC != 'false' &&
-             (github.event_name != 'pull_request_target' ||
-              (github.event.pull_request.user.id == 49699333 &&
-               github.event.pull_request.head.repo.full_name == github.repository)))
+            vars.AUTOREPO_AUTOMATIC != 'false'
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
@@ -43,6 +36,6 @@ jobs:
                   private-key: ${{ secrets.AUTOREPO_ALERTS_APP_PRIVATE_KEY }}
                   permission-vulnerability-alerts: read
             - name: Reconcile maintenance backlog
-              uses: Blecoeur/autorepo@744eb1e0d439354ac42774180c9b977566baa378
+              uses: Blecoeur/autorepo@79ad10be0201d6155db17451908a20b6b04c5884
               with:
                   alerts-token: ${{ steps.alerts.outputs.token }}
