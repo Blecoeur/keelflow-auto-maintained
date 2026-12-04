@@ -75,7 +75,7 @@ jobs:
                   output_price = 4.4
                   cached_input_price = 0.14
                   EOF
-            - uses: Blecoeur/autorepo/repair@744eb1e0d439354ac42774180c9b977566baa378
+            - uses: Blecoeur/autorepo/repair@79ad10be0201d6155db17451908a20b6b04c5884
               id: repair
               with:
                   pr: ${{ inputs.pr }}
@@ -113,7 +113,7 @@ jobs:
                   name: repair-pr-${{ inputs.pr }}-${{ github.run_attempt }}
                   path: patch
             - name: Apply the patch in place on the original PR branch (no repair PR)
-              uses: Blecoeur/autorepo/apply@744eb1e0d439354ac42774180c9b977566baa378
+              uses: Blecoeur/autorepo/apply@79ad10be0201d6155db17451908a20b6b04c5884
               with:
                   pr: ${{ inputs.pr }}
                   head: ${{ inputs.head }}
