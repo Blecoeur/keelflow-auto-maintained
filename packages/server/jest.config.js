@@ -9,8 +9,21 @@ module.exports = {
 
     // Use ts-jest to transform TypeScript files
     transform: {
-        '^.+\\.tsx?$': 'ts-jest'
+        '^.+\\.tsx?$': 'ts-jest',
+        // sanitize-html 2.18+ depends on ESM-only htmlparser2 (and its ESM helpers);
+        // transpile those packages down to CJS so Jest's CommonJS runtime can load them.
+        '^.+\\.m?js$': [
+            'babel-jest',
+            {
+                babelrc: false,
+                configFile: false,
+                presets: [['@babel/preset-env', { targets: { node: 'current' } }]]
+            }
+        ]
     },
+
+    // Keep skipping node_modules except the ESM-only packages pulled in by sanitize-html.
+    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(htmlparser2|entities|domhandler|domutils|domelementtype|dom-serializer)(@|/))'],
 
     // Regular expression to find test files
     testRegex: '.*\\.test\\.tsx?$',
