@@ -185,8 +185,8 @@ importers:
         specifier: ^4.1.8
         version: 4.1.8
       tsc-watch:
-        specifier: ^6.0.4
-        version: 6.0.4(typescript@5.9.3)
+        specifier: ^7.2.1
+        version: 7.2.1(typescript@5.9.3)
 
   packages/components:
     dependencies:
@@ -702,8 +702,8 @@ importers:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@7.24.0)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.24.0))(jest-util@29.7.0)(jest@29.7.0(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.23))(@types/node@26.6.11)(typescript@5.5.2)))(typescript@5.5.2)
       tsc-watch:
-        specifier: ^6.0.4
-        version: 6.0.4(typescript@5.5.2)
+        specifier: ^7.2.1
+        version: 7.2.1(typescript@5.5.2)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -994,8 +994,8 @@ importers:
         specifier: ^10.7.0
         version: 10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.23))(@types/node@26.6.11)(typescript@5.5.2)
       tsc-watch:
-        specifier: ^6.0.4
-        version: 6.0.4(typescript@5.5.2)
+        specifier: ^7.2.1
+        version: 7.2.1(typescript@5.5.2)
       typescript:
         specifier: ^5.4.5
         version: 5.5.2
@@ -17907,8 +17907,8 @@ packages:
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
-  tsc-watch@6.0.4:
-    resolution: {integrity: sha512-cHvbvhjO86w2aGlaHgSCeQRl+Aqw6X6XN4sQMPZKF88GoP30O+oTuh5lRIJr5pgFWrRpF1AgXnJJ2DoFEIPHyg==}
+  tsc-watch@7.2.1:
+    resolution: {integrity: sha512-FcntBnz5bXGQ/q265acfDzU7xi6R/sgwMokI+Iu293n14Wu8ovAtcwqNfU9vv/DM1THlnmmxatSSyGOvWsSblg==}
     engines: {node: '>=12.12.0'}
     hasBin: true
     peerDependencies:
@@ -40772,7 +40772,7 @@ snapshots:
       tslib: 2.9.1
       typedarray-dts: 1.0.0
 
-  tsc-watch@6.0.4(typescript@5.5.2):
+  tsc-watch@7.2.1(typescript@5.5.2):
     dependencies:
       cross-spawn: 7.1.0
       node-cleanup: 2.1.2
@@ -40780,7 +40780,7 @@ snapshots:
       string-argv: 0.3.2
       typescript: 5.5.2
 
-  tsc-watch@6.0.4(typescript@5.9.3):
+  tsc-watch@7.2.1(typescript@5.9.3):
     dependencies:
       cross-spawn: 7.1.0
       node-cleanup: 2.1.2
