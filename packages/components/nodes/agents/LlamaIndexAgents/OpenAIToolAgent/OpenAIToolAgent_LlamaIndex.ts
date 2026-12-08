@@ -129,7 +129,11 @@ class OpenAIFunctionAgent_LlamaIndex_Agents implements INode {
                 stream: true,
                 verbose: process.env.DEBUG === 'true' ? true : false
             })
-            for await (const chunk of stream) {
+            const reader = stream.getReader()
+            while (true) {
+                const { done, value } = await reader.read()
+                if (done) break
+                const chunk = value!
                 text += chunk.response.delta
                 if (!isStreamingStarted) {
                     isStreamingStarted = true

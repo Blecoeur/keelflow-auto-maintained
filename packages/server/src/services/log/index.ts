@@ -9,7 +9,7 @@ const readFile = (filePath: string) => {
     return new Promise(function (resolve, reject) {
         const lines: string[] = []
         var rl = readline.createInterface({
-            input: fs.createReadStream(filePath)
+            input: fs.createReadStream(filePath) as unknown as NodeJS.ReadableStream
         })
 
         rl.on('line', (line) => {
