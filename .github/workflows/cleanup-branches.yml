@@ -1,7 +1,8 @@
 # Deletes stale automation branches (dependabot/*, autorepo/*, vibe/*, ...)
 # that are no longer needed:
-# - any branch already merged into the default branch, and
-# - any unmerged branch with no open PR whose head commit is older than 14 days.
+# - branches of merged PRs (squash merges leave the branch "diverged" in git
+#   terms, so merged-ness is detected via the PR, not via compare/ahead_by), and
+# - any other branch with no open PR whose head commit is older than 14 days.
 # Protected branches and branches with an open PR are always kept.
 name: Cleanup stale branches
 
@@ -26,7 +27,7 @@ jobs:
               with:
                   persist-credentials: true
 
-            - name: Delete merged or stale branches
+            - name: Delete merged-PR or stale branches
               env:
                   GH_TOKEN: ${{ github.token }}
                   STALE_DAYS: "14"
@@ -36,11 +37,13 @@ jobs:
                   cutoff=$(( $(date -u +%s) - STALE_DAYS * 86400 ))
                   gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100" --paginate \
                       --jq ".[].head.ref" | sort -u > /tmp/open-heads.txt
+                  gh api "repos/${GITHUB_REPOSITORY}/pulls?state=closed&per_page=100" --paginate \
+                      --jq ".[] | select(.merged_at != null) | .head.ref" | sort -u > /tmp/merged-heads.txt
                   gh api "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --paginate \
-                      --jq ".[] | [.name, .protected, .commit.sha, .commit.commit.committer.date] | @tsv" > /tmp/branches.tsv
+                      --jq ".[] | [.name, .protected, .commit.sha] | @tsv" > /tmp/branches.tsv
                   deleted=0
                   kept=0
-                  while IFS=$'\t' read -r name protected sha date; do
+                  while IFS=$'\t' read -r name protected sha; do
                       if [ "$name" = "$default" ]; then continue; fi
                       if [ "$protected" = "true" ]; then
                           echo "keep ${name} (protected)"
@@ -50,13 +53,22 @@ jobs:
                           echo "keep ${name} (open PR)"
                           continue
                       fi
-                      ahead=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${default}...${sha}" --jq ".ahead_by" 2>/dev/null || echo 1)
-                      ts=$(date -u -d "$date" +%s)
-                      age_days=$(( ( $(date -u +%s) - ts ) / 86400 ))
-                      if [ "$ahead" -eq 0 ] || [ "$ts" -lt "$cutoff" ]; then
+                      if grep -qxF "$name" /tmp/merged-heads.txt; then
                           if git push origin --delete "$name" 2>/dev/null; then
                               deleted=$((deleted + 1))
-                              echo "deleted ${name} (ahead=${ahead}, age=${age_days}d)"
+                              echo "deleted ${name} (merged PR)"
+                          else
+                              echo "failed to delete ${name}"
+                          fi
+                          continue
+                      fi
+                      date=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}" --jq ".commit.committer.date")
+                      ts=$(date -u -d "$date" +%s)
+                      age_days=$(( ( $(date -u +%s) - ts ) / 86400 ))
+                      if [ "$ts" -lt "$cutoff" ]; then
+                          if git push origin --delete "$name" 2>/dev/null; then
+                              deleted=$((deleted + 1))
+                              echo "deleted ${name} (stale, ${age_days}d old)"
                           else
                               echo "failed to delete ${name}"
                           fi
