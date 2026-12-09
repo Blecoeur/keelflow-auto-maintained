@@ -12,10 +12,10 @@ on:
         - cron: "17 7 * * *"
     workflow_dispatch:
 
-permissions:
-    contents: write
-    pull-requests: write
-    workflows: write
+# write-all: the bump PR edits .github/workflows/*, which GitHub Apps may only
+# push with the workflows permission; this parser rejects the `workflows` key, so
+# use the string form (this job only pushes pin bumps and opens PRs).
+permissions: write-all
 
 concurrency:
     group: autorepo-pin-bump
