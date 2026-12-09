@@ -1,0 +1,72 @@
+# Deletes stale automation branches (dependabot/*, autorepo/*, vibe/*, ...)
+# that are no longer needed:
+# - any branch already merged into the default branch, and
+# - any unmerged branch with no open PR whose head commit is older than 14 days.
+# Protected branches and branches with an open PR are always kept.
+name: Cleanup stale branches
+
+on:
+    schedule:
+        - cron: "45 6 * * 1"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: cleanup-branches
+    cancel-in-progress: false
+
+jobs:
+    cleanup:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: true
+
+            - name: Delete merged or stale branches
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  STALE_DAYS: "14"
+              run: |
+                  set -euo pipefail
+                  default=$(gh api "repos/${GITHUB_REPOSITORY}" --jq ".default_branch")
+                  cutoff=$(( $(date -u +%s) - STALE_DAYS * 86400 ))
+                  gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100" --paginate \
+                      --jq ".[].head.ref" | sort -u > /tmp/open-heads.txt
+                  gh api "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --paginate \
+                      --jq ".[] | [.name, .protected, .commit.sha, .commit.commit.committer.date] | @tsv" > /tmp/branches.tsv
+                  deleted=0
+                  kept=0
+                  while IFS=$'\t' read -r name protected sha date; do
+                      if [ "$name" = "$default" ]; then continue; fi
+                      if [ "$protected" = "true" ]; then
+                          echo "keep ${name} (protected)"
+                          continue
+                      fi
+                      if grep -qxF "$name" /tmp/open-heads.txt; then
+                          echo "keep ${name} (open PR)"
+                          continue
+                      fi
+                      ahead=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${default}...${sha}" --jq ".ahead_by" 2>/dev/null || echo 1)
+                      ts=$(date -u -d "$date" +%s)
+                      age_days=$(( ( $(date -u +%s) - ts ) / 86400 ))
+                      if [ "$ahead" -eq 0 ] || [ "$ts" -lt "$cutoff" ]; then
+                          if git push origin --delete "$name" 2>/dev/null; then
+                              deleted=$((deleted + 1))
+                              echo "deleted ${name} (ahead=${ahead}, age=${age_days}d)"
+                          else
+                              echo "failed to delete ${name}"
+                          fi
+                      else
+                          kept=$((kept + 1))
+                          echo "keep ${name} (unmerged, ${age_days}d old)"
+                      fi
+                  done < /tmp/branches.tsv
+                  {
+                      echo "### Branch cleanup summary"
+                      echo "- deleted: ${deleted}"
+                      echo "- kept (unmerged, recent): ${kept}"
+                  } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,66 @@
+# Keeps every "Blecoeur/autorepo...@<sha>" reference under .github/ pinned to
+# the latest commit on the default branch of Blecoeur/autorepo.
+#
+# Dependabot cannot update third-party repository actions (owner/repo@sha),
+# so this workflow plays that role: daily it resolves the upstream HEAD and,
+# when it differs from the pinned SHAs, opens a PR rewriting the pins. The PR
+# squash-merges automatically once the required checks pass.
+name: Bump autorepo pin
+
+on:
+    schedule:
+        - cron: "17 7 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    pull-requests: write
+
+concurrency:
+    group: autorepo-pin-bump
+    cancel-in-progress: true
+
+jobs:
+    bump:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: true
+
+            - name: Resolve upstream HEAD and current pins
+              id: check
+              run: |
+                  latest=$(git ls-remote "https://github.com/Blecoeur/autorepo.git" refs/heads/main | cut -f1)
+                  echo "latest=${latest}" >> "$GITHUB_OUTPUT"
+                  pinned=$(grep -rhoE "Blecoeur/autorepo(/[A-Za-z]+)?@[0-9a-f]{40}" .github | sed -E "s/.*@//" | sort -u)
+                  echo "pinned SHAs: ${pinned:-none}"
+                  if [ -n "$pinned" ] && [ "$(printf "%s\n" "$pinned" | sort -u | wc -l)" -eq 1 ] && printf "%s\n" "$pinned" | grep -qx "$latest"; then
+                      echo "up_to_date=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "up_to_date=false" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Rewrite pins and open the bump PR
+              if: steps.check.outputs.up_to_date == "false"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  LATEST: ${{ steps.check.outputs.latest }}
+              run: |
+                  set -euo pipefail
+                  short="${LATEST:0:7}"
+                  branch="chore/bump-autorepo-pin-${short}"
+                  git checkout -B "$branch"
+                  grep -rlE "Blecoeur/autorepo(/[A-Za-z]+)?@[0-9a-f]{40}" .github | xargs -r sed -i -E "s|(Blecoeur/autorepo(/[A-Za-z]+)?@)[0-9a-f]{40}|\1${LATEST}|g"
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add .github
+                  git commit -m "chore: bump Blecoeur/autorepo pin to ${short}"
+                  git push --force-with-lease origin "$branch"
+                  if [ "$(gh pr list --head "$branch" --state open --json number --jq "length")" = "0" ]; then
+                      gh pr create --base main --head "$branch" \
+                          --title "chore: bump Blecoeur/autorepo pin to ${short}" \
+                          --body "Automated bump of every Blecoeur/autorepo...@sha reference under .github/ to ${LATEST} (HEAD of Blecoeur/autorepo main)."
+                  fi
+                  gh pr merge "$branch" --auto --squash --delete-branch 2>/dev/null || true
