@@ -1,14 +1,16 @@
 # Deletes stale automation branches (dependabot/*, autorepo/*, vibe/*, ...)
 # that are no longer needed:
-# - branches of merged PRs (squash merges leave the branch "diverged" in git
-#   terms, so merged-ness is detected via the PR, not via compare/ahead_by), and
+# - automation branches whose PR is closed — merged OR closed unmerged
+#   (squash merges leave the branch "diverged" in git terms, so PR state is
+#   detected via the API, not via compare/ahead_by; the commits stay reachable
+#   through the PR's refs), and
 # - any other branch with no open PR whose head commit is older than 14 days.
 # Protected branches and branches with an open PR are always kept.
 name: Cleanup stale branches
 
 on:
     schedule:
-        - cron: "45 6 * * 1"
+        - cron: "45 6 * * *"
     workflow_dispatch:
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
               with:
                   persist-credentials: true
 
-            - name: Delete merged-PR or stale branches
+            - name: Delete closed-PR or stale branches
               env:
                   GH_TOKEN: ${{ github.token }}
                   STALE_DAYS: "14"
@@ -38,7 +40,7 @@ jobs:
                   gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100" --paginate \
                       --jq ".[].head.ref" | sort -u > /tmp/open-heads.txt
                   gh api "repos/${GITHUB_REPOSITORY}/pulls?state=closed&per_page=100" --paginate \
-                      --jq ".[] | select(.merged_at != null) | .head.ref" | sort -u > /tmp/merged-heads.txt
+                      --jq ".[] | .head.ref" | sort -u > /tmp/closed-heads.txt
                   gh api "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --paginate \
                       --jq ".[] | [.name, .protected, .commit.sha] | @tsv" > /tmp/branches.tsv
                   deleted=0
@@ -53,15 +55,19 @@ jobs:
                           echo "keep ${name} (open PR)"
                           continue
                       fi
-                      if grep -qxF "$name" /tmp/merged-heads.txt; then
-                          if git push origin --delete "$name" 2>/dev/null; then
-                              deleted=$((deleted + 1))
-                              echo "deleted ${name} (merged PR)"
-                          else
-                              echo "failed to delete ${name}"
-                          fi
-                          continue
-                      fi
+                      case "$name" in
+                          dependabot/*|autorepo/*|vibe/*|repin-*|probe-*)
+                              if grep -qxF "$name" /tmp/closed-heads.txt; then
+                                  if git push origin --delete "$name" 2>/dev/null; then
+                                      deleted=$((deleted + 1))
+                                      echo "deleted ${name} (closed PR)"
+                                  else
+                                      echo "failed to delete ${name}"
+                                  fi
+                                  continue
+                              fi
+                              ;;
+                      esac
                       date=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}" --jq ".commit.committer.date")
                       ts=$(date -u -d "$date" +%s)
                       age_days=$(( ( $(date -u +%s) - ts ) / 86400 ))
