@@ -2,6 +2,7 @@
   "branch": "main",
   "validation_workflow": "main.yml",
   "version_groups": {
+    "security": 4,
     "production-patch": 4,
     "production-minor": 5,
     "development": 6,
