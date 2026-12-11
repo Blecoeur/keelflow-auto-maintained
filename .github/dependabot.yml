@@ -1,4 +1,9 @@
 version: 2
+# 2026-12-11: re-registered by pushing this file — the 2026-12-11 11:43 UTC
+# daily run spawned no npm jobs at all (only docker + github-actions), the
+# signature of GitHub silently auto-deactivating npm updates after the
+# repeated job failures/cancellations on 2026-12-10. Pushing any change to this
+# file re-registers the config (same playbook as the 2026-11-17 incident).
 updates:
     - package-ecosystem: npm
       directory: '/'
