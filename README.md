@@ -79,7 +79,7 @@ Fixed advisories and hardening are listed in the [changelog](CHANGELOG.md). Ever
 ### Docker
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/perruer/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:latest
 ```
 
 Open http://localhost:3000 and create the owner account. Images are built for `linux/amd64` and `linux/arm64`.
@@ -102,7 +102,7 @@ pnpm start
 
 1. Stop Flowise and back up its data folder (`~/.flowise`) or database.
 2. Start Keelflow on the same data:
-    - **Docker:** replace the image `flowiseai/flowise` with `ghcr.io/perruer/keelflow` and keep your volumes and environment variables. A volume mounted at `/home/node/.flowise` is picked up automatically.
+    - **Docker:** replace the image `flowiseai/flowise` with `ghcr.io/blecoeur/keelflow` and keep your volumes and environment variables. A volume mounted at `/home/node/.flowise` is picked up automatically.
     - **From source:** Keelflow keeps using `~/.flowise` as long as `~/.keelflow` and the Keelflow data folder hold no data. `DATABASE_*`, `SECRETKEY_PATH`, `FLOWISE_SECRETKEY_OVERWRITE` and the other `FLOWISE_*` variables keep their names.
 3. Sign in with the owner's email and password from Flowise. Credentials stay readable as long as the encryption key is the same.
 

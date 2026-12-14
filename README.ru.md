@@ -42,7 +42,7 @@ Keelflow продолжает Flowise 3.1.4: уязвимости закрыты
 ### Docker
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/perruer/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:latest
 ```
 
 Откройте http://localhost:3000 и создайте учётную запись владельца. Образы собираются для `linux/amd64` и `linux/arm64`.
@@ -65,7 +65,7 @@ pnpm start
 
 1. Остановите Flowise и сделайте копию папки с данными (`~/.flowise`) или базы.
 2. Запустите Keelflow на тех же данных:
-    - **Docker:** замените образ `flowiseai/flowise` на `ghcr.io/perruer/keelflow`, тома и переменные окружения оставьте. Том, подключённый в `/home/node/.flowise`, подхватится сам.
+    - **Docker:** замените образ `flowiseai/flowise` на `ghcr.io/blecoeur/keelflow`, тома и переменные окружения оставьте. Том, подключённый в `/home/node/.flowise`, подхватится сам.
     - **Из исходников:** Keelflow продолжает использовать `~/.flowise`, пока ни в `~/.keelflow`, ни в папке данных Keelflow нет данных. `DATABASE_*`, `SECRETKEY_PATH`, `FLOWISE_SECRETKEY_OVERWRITE` и прочие переменные `FLOWISE_*` называются так же.
 3. Войдите с почтой и паролем владельца из Flowise. Учётные данные расшифруются, если ключ шифрования тот же.
 
