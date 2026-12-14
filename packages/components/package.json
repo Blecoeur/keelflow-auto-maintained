@@ -107,7 +107,7 @@
         "@langchain/cloudflare": "1.0.1",
         "@langchain/cohere": "1.0.2",
         "@langchain/community": "1.1.29",
-        "@langchain/core": "1.1.20",
+        "@langchain/core": "1.5.4",
         "@langchain/deepseek": "1.0.9",
         "@langchain/exa": "1.0.2",
         "@langchain/google-genai": "2.1.15",
