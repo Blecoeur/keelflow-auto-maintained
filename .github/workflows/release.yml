@@ -8,9 +8,16 @@ on:
 permissions:
     contents: read
 
+env:
+    # GHCR (ghcr.io), not Docker Hub. Defaults to the repository owner's
+    # namespace, which the workflow GITHUB_TOKEN can write to with
+    # packages: write. Set the IMAGE_NAME repository variable to publish
+    # under another namespace (e.g. ghcr.io/perruer/keelflow).
+    IMAGE_NAME: ${{ vars.IMAGE_NAME || format('ghcr.io/{0}/keelflow', github.repository_owner) }}
+
 jobs:
     image:
-        name: Publish ghcr.io/perruer/keelflow
+        name: Publish container image
         runs-on: ubuntu-latest
         timeout-minutes: 120
         permissions:
@@ -30,9 +37,9 @@ jobs:
             - name: Build and push
               run: |
                   version="${GITHUB_REF_NAME#v}"
-                  image=ghcr.io/perruer/keelflow
+                  image="${IMAGE_NAME}"
                   docker buildx build --platform linux/amd64,linux/arm64 \
-                      --label org.opencontainers.image.source=https://github.com/Perruer/keelflow \
+                      --label org.opencontainers.image.source="https://github.com/${GITHUB_REPOSITORY}" \
                       --label org.opencontainers.image.licenses=Apache-2.0 \
                       --label org.opencontainers.image.version="$version" \
                       -t "$image:$version" -t "$image:latest" --push .

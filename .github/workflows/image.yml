@@ -31,7 +31,11 @@ concurrency:
     cancel-in-progress: false
 
 env:
-    IMAGE_NAME: ghcr.io/perruer/keelflow
+    # GHCR (ghcr.io), not Docker Hub. Defaults to the repository owner's
+    # namespace, which the workflow GITHUB_TOKEN can write to with
+    # packages: write. Set the IMAGE_NAME repository variable to publish
+    # under another namespace (e.g. ghcr.io/perruer/keelflow).
+    IMAGE_NAME: ${{ vars.IMAGE_NAME || format('ghcr.io/{0}/keelflow', github.repository_owner) }}
     PLATFORMS: linux/amd64,linux/arm64
 
 jobs:

@@ -4,7 +4,7 @@ The image `ghcr.io/perruer/keelflow` is built from the [Dockerfile](../Dockerfil
 
 ## Automatic builds
 
-The [Image](../.github/workflows/image.yml) workflow builds and pushes the image automatically, without waiting for a release tag:
+The [Image](../.github/workflows/image.yml) workflow builds and pushes the image automatically, without waiting for a release tag. Images go to **GHCR** (`ghcr.io`), not Docker Hub — by default to `ghcr.io/<repository-owner>/keelflow`, the namespace the workflow `GITHUB_TOKEN` can write to. Set the `IMAGE_NAME` repository variable to publish under a different namespace (e.g. `ghcr.io/perruer/keelflow`).
 
 - on every push to `main` (i.e. after each automated maintenance merge),
 - weekly on Sunday 09:00 UTC as a catch-up,
@@ -13,7 +13,7 @@ The [Image](../.github/workflows/image.yml) workflow builds and pushes the image
 Each automatic build pushes an immutable `sha-<commit>` tag. Release tags (`vX.Y.Z`, handled by [release.yml](../.github/workflows/release.yml)) additionally push the version tag and `latest`. Builds are serialized and idempotent: a commit whose `sha-` tag already exists on GHCR is not rebuilt. The image digest is printed in the workflow run summary, so any build can be pinned exactly:
 
 ```bash
-docker pull ghcr.io/perruer/keelflow@sha256:<digest>
+docker pull ghcr.io/<repository-owner>/keelflow@sha256:<digest>
 ```
 
 ## Single container
