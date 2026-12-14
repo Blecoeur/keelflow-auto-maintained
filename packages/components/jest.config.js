@@ -3,8 +3,21 @@ module.exports = {
     testEnvironment: 'node',
     roots: ['<rootDir>/nodes', '<rootDir>/src'],
     transform: {
-        '^.+\\.tsx?$': 'ts-jest'
+        '^.+\\.tsx?$': 'ts-jest',
+        // css-what 8+ ships ESM-only; it is pulled in transitively by
+        // cheerio -> cheerio-select -> css-select. Transpile it down to CJS
+        // so Jest's CommonJS runtime can load it.
+        '^.+\\.m?js$': [
+            'babel-jest',
+            {
+                babelrc: false,
+                configFile: false,
+                presets: [['@babel/preset-env', { targets: { node: 'current' } }]]
+            }
+        ]
     },
+    // Keep skipping node_modules except the ESM-only css-what pulled in by cheerio.
+    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(css-what)(@|/))'],
     testRegex: '(/__tests__/.*|(\\.|/)(test|spec))\\.tsx?$',
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
     verbose: true,
