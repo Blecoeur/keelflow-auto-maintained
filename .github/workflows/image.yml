@@ -1,0 +1,102 @@
+# Automatic image builds for the Keelflow demonstrator.
+#
+# Builds the root Dockerfile from the default branch and pushes an immutable
+# sha-<commit> tag to GHCR:
+# - on every push to main (i.e. after each automated maintenance merge),
+# - weekly on Sunday 09:00 UTC as a catch-up in case a push-triggered run
+#   failed,
+# - manually via workflow_dispatch.
+#
+# Release tags (vX.Y.Z) keep their own build in release.yml, which pushes the
+# version tag and latest. This workflow never touches latest.
+#
+# Idempotent: a rerun for a commit whose sha- tag already exists on GHCR skips
+# the build. Serialized: one build at a time (concurrency group, no
+# cancel-in-progress) so two merges cannot push concurrently.
+
+name: Image
+
+on:
+    push:
+        branches: [main]
+    schedule:
+        - cron: '0 9 * * 0' # Sunday 09:00 UTC
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: image
+    cancel-in-progress: false
+
+env:
+    IMAGE_NAME: ghcr.io/perruer/keelflow
+    PLATFORMS: linux/amd64,linux/arm64
+
+jobs:
+    build:
+        name: Build and push sha-<commit> tag
+        runs-on: ubuntu-latest
+        timeout-minutes: 120
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Free disk space
+              run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+            - uses: docker/setup-qemu-action@v4
+            - uses: docker/setup-buildx-action@v4
+            - uses: docker/login-action@v4
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ github.token }}
+            - name: Resolve tag and check idempotency
+              id: tag
+              run: |
+                  set -euo pipefail
+                  short="$(git rev-parse --short HEAD)"
+                  tag="sha-${short}"
+                  if docker manifest inspect "${IMAGE_NAME}:${tag}" >/dev/null 2>&1; then
+                      exists=true
+                  else
+                      exists=false
+                  fi
+                  echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+                  echo "exists=${exists}" >> "$GITHUB_OUTPUT"
+                  echo "Image tag: ${IMAGE_NAME}:${tag} (already published: ${exists})"
+            - name: Skip if already published
+              if: steps.tag.outputs.exists == 'true'
+              run: echo "${IMAGE_NAME}:${{ steps.tag.outputs.tag }} already published; nothing to do."
+            - name: Build and push
+              if: steps.tag.outputs.exists != 'true'
+              id: build
+              run: |
+                  set -euo pipefail
+                  short="$(git rev-parse --short HEAD)"
+                  full="$(git rev-parse HEAD)"
+                  docker buildx build --platform "${PLATFORMS}" \
+                      --label org.opencontainers.image.source="https://github.com/${GITHUB_REPOSITORY}" \
+                      --label org.opencontainers.image.licenses=Apache-2.0 \
+                      --label org.opencontainers.image.version="${short}" \
+                      --label org.opencontainers.image.revision="${full}" \
+                      --sbom=true --provenance=mode=max \
+                      --cache-from type=gha,scope=image \
+                      --cache-to type=gha,mode=max,scope=image \
+                      --metadata-file /tmp/image-metadata.json \
+                      -t "${IMAGE_NAME}:${{ steps.tag.outputs.tag }}" --push .
+                  digest="$(jq -r 'to_entries[0].value.digest' /tmp/image-metadata.json)"
+                  echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+                  {
+                      echo "## Published image"
+                      echo ""
+                      echo "- Image: \`${IMAGE_NAME}:${{ steps.tag.outputs.tag }}\`"
+                      echo "- Commit: \`${full}\`"
+                      echo "- Digest: \`${digest}\`"
+                      echo "- Pull by digest: \`docker pull ${IMAGE_NAME}@${digest}\`"
+                  } >> "$GITHUB_STEP_SUMMARY"
+                  echo "::notice::Published ${IMAGE_NAME}:${{ steps.tag.outputs.tag }} @ ${digest}"
