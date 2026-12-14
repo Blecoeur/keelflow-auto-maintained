@@ -2,7 +2,7 @@ version: '3.1'
 
 services:
     keelflow:
-        image: ghcr.io/perruer/keelflow:latest
+        image: ghcr.io/blecoeur/keelflow:latest
         restart: always
         environment:
             - PORT=${PORT}

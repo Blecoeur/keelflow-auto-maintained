@@ -10,5 +10,5 @@ After creating the repository:
 1. Settings → General → Features: tick **Sponsorships** so the Sponsor button uses `.github/FUNDING.yml`.
 2. Settings → General → Social preview: upload `store/social-preview.png`.
 3. Settings → Code security: enable private vulnerability reporting, Dependabot alerts and security updates.
-4. Push a `v*` tag: the Release workflow publishes `ghcr.io/perruer/keelflow` (amd64 + arm64) and drafts the release.
+4. Push a `v*` tag: the Release workflow publishes `ghcr.io/blecoeur/keelflow` (amd64 + arm64) and drafts the release.
 5. Packages → keelflow → Package settings: make the package public so `docker pull` works without signing in.
