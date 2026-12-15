@@ -46,7 +46,7 @@ jobs:
             contents: read
             pull-requests: read
         steps:
-            - uses: Blecoeur/autorepo/validate@v1
+            - uses: Blecoeur/autorepo/validate@d9c34a0e623cfe6abb2229900091de2dc8a8fe3d # v1
               with:
                   branch: main
                   pr: ${{ inputs.pr }}
@@ -365,7 +365,21 @@ jobs:
 
     notify-autorepo:
         if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.pr != '' }}
-        needs: [validation-request, dependency-audit, build, e2e-sqlite, e2e-postgres, e2e-mysql, e2e-mariadb, upgrade-from-flowise, upgrade-from-flowise-312-postgres, upgrade-from-flowise-304-sqlite, upgrade-from-flowise-queue, docker]
+        needs:
+            [
+                validation-request,
+                dependency-audit,
+                build,
+                e2e-sqlite,
+                e2e-postgres,
+                e2e-mysql,
+                e2e-mariadb,
+                upgrade-from-flowise,
+                upgrade-from-flowise-312-postgres,
+                upgrade-from-flowise-304-sqlite,
+                upgrade-from-flowise-queue,
+                docker
+            ]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         permissions:
