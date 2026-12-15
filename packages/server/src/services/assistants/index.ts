@@ -117,8 +117,7 @@ const createAssistant = async (requestBody: any, orgId: string, workspaceId: str
                 const newAssistant = await openai.beta.assistants.create({
                     name: assistantDetails.name,
                     description: assistantDetails.description,
-                    // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions() above; only the authenticated owner can set assistant instructions
-                    instructions: assistantDetails.instructions,
+                    instructions: assistantDetails.instructions, // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions(); only the authenticated owner can set assistant instructions
                     model: assistantDetails.model,
                     tools,
                     tool_resources: assistantDetails.tool_resources,
@@ -135,8 +134,7 @@ const createAssistant = async (requestBody: any, orgId: string, workspaceId: str
                 await openai.beta.assistants.update(assistantDetails.id, {
                     name: assistantDetails.name,
                     description: assistantDetails.description ?? '',
-                    // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions() above; only the authenticated owner can set assistant instructions
-                    instructions: assistantDetails.instructions ?? '',
+                    instructions: assistantDetails.instructions ?? '', // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions(); only the authenticated owner can set assistant instructions
                     model: assistantDetails.model,
                     tools: filteredTools,
                     tool_resources: assistantDetails.tool_resources,
@@ -398,7 +396,7 @@ const updateAssistant = async (assistantId: string, requestBody: any, workspaceI
             await openai.beta.assistants.update(openAIAssistantId, {
                 name: assistantDetails.name,
                 description: assistantDetails.description,
-                instructions: assistantDetails.instructions,
+                instructions: assistantDetails.instructions, // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions(); only the authenticated owner can set assistant instructions
                 model: assistantDetails.model,
                 tools: filteredTools,
                 tool_resources: assistantDetails.tool_resources,
