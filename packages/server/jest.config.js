@@ -22,8 +22,11 @@ module.exports = {
         ]
     },
 
-    // Keep skipping node_modules except the ESM-only packages pulled in by sanitize-html.
-    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(htmlparser2|entities|domhandler|domutils|domelementtype|dom-serializer)(@|/))'],
+    // Keep skipping node_modules except the ESM-only packages pulled in by sanitize-html
+    // and uuid (v14 dropped its CJS build and is ESM-only; babel-jest transpiles it down).
+    transformIgnorePatterns: [
+        'node_modules/(?!(.pnpm/)?(htmlparser2|entities|domhandler|domutils|domelementtype|dom-serializer|uuid)(@|/))'
+    ],
 
     // Regular expression to find test files
     testRegex: '.*\\.test\\.tsx?$',
@@ -31,12 +34,13 @@ module.exports = {
     // File extensions to recognize in module resolution
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
 
-    // uuid v11 moved the CJS build to dist/cjs; redirect so Jest can require it.
+    // uuid v14 is ESM-only (the CJS build was removed); redirect to the ESM entry so
+    // Jest resolves it deterministically and babel-jest transpiles it (see transformIgnorePatterns).
     // typeorm is not resolvable via pnpm symlinks in the test runner; redirect to
     // the shared manual mock so all test files get the same decorator stubs without
     // needing an inline jest.mock() factory.
     moduleNameMapper: {
-        '^uuid$': '<rootDir>/node_modules/uuid/dist/cjs/index.js',
+        '^uuid$': '<rootDir>/node_modules/uuid/dist/index.js',
         '^typeorm$': '<rootDir>/__mocks__/typeorm.ts'
     },
 
