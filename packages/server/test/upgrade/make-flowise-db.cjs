@@ -75,7 +75,9 @@ const dataSourceOptions =
     // apikey.permissions only exists from Flowise 3.1.4 on).
     const columnsOf = async (table) => {
         if (dbType === 'sqlite') return (await q(`PRAGMA table_info("${table}")`)).map((c) => c.name)
-        const rows = await q(`select column_name from information_schema.columns where table_schema = 'public' and table_name = $1`, [table])
+        const rows = await q(`select column_name from information_schema.columns where table_schema = 'public' and table_name = $1`, [
+            table
+        ])
         return rows.map((r) => r.column_name)
     }
     const insert = async (table, values) => {
@@ -98,9 +100,24 @@ const dataSourceOptions =
     const orgId = crypto.randomUUID()
     const wsId = crypto.randomUUID()
     const hash = bcrypt.hashSync('Flowise-owner-1!', 10)
-    await insert('user', { id: userId, name: 'Flowise Owner', email: 'owner@flowise.test', credential: hash, status: 'active', createdBy: userId, updatedBy: userId })
+    await insert('user', {
+        id: userId,
+        name: 'Flowise Owner',
+        email: 'owner@flowise.test',
+        credential: hash,
+        status: 'active',
+        createdBy: userId,
+        updatedBy: userId
+    })
     await insert('organization', { id: orgId, name: 'Default Organization', createdBy: userId, updatedBy: userId })
-    await insert('organization_user', { organizationId: orgId, userId, roleId: owner.id, status: 'active', createdBy: userId, updatedBy: userId })
+    await insert('organization_user', {
+        organizationId: orgId,
+        userId,
+        roleId: owner.id,
+        status: 'active',
+        createdBy: userId,
+        updatedBy: userId
+    })
     await insert('workspace', { id: wsId, name: 'Default Workspace', organizationId: orgId, createdBy: userId, updatedBy: userId })
     await insert('workspace_user', { workspaceId: wsId, userId, roleId: owner.id, status: 'active', createdBy: userId, updatedBy: userId })
     const flowId = crypto.randomUUID()
@@ -138,7 +155,9 @@ const dataSourceOptions =
         apiKeyHasPermissions: apikeyCols.includes('permissions')
     }
     if (outFile) fs.writeFileSync(outFile, JSON.stringify(result, null, 2))
-    console.log(JSON.stringify(result))
+    // Never write the API key to stdout/logs — it is only persisted to outFile for the test harness
+    const { apiKey: _redactedApiKey, ...loggedResult } = result
+    console.log(JSON.stringify({ ...loggedResult, apiKey: '[redacted]' }))
     await ds.destroy()
 })().catch((e) => {
     console.error(e)

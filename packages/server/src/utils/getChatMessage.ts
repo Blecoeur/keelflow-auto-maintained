@@ -237,7 +237,13 @@ async function getMessagesWithFeedback(
     useSessionList: boolean = false,
     sessionIdList?: string[]
 ): Promise<ChatMessage[]> {
-    const { chatflowid, chatTypes, sortOrder, chatId, memoryType, sessionId, startDate, endDate, messageId, feedbackTypes } = params
+    const { chatflowid, chatTypes, sortOrder, chatId, memoryType, sessionId, startDate, endDate, messageId } = params
+
+    // feedbackType arrives as a query parameter, so it can be a single string or an
+    // array depending on how the client serialized it — normalize to a string array.
+    const feedbackTypes: ChatMessageRatingType[] = (
+        Array.isArray(params.feedbackTypes) ? params.feedbackTypes : [params.feedbackTypes]
+    ).filter((t): t is ChatMessageRatingType => typeof t === 'string')
 
     const appServer = getRunningExpressApp()
     const query = appServer.AppDataSource.getRepository(ChatMessage).createQueryBuilder('chat_message')
