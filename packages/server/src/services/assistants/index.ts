@@ -21,6 +21,18 @@ import { ASSISTANT_PROMPT_GENERATOR } from '../../utils/prompt'
 import { checkUsageLimit } from '../../utils/quotaUsage'
 import nodesService from '../nodes'
 
+const MAX_INSTRUCTIONS_LENGTH = 32_000
+
+/**
+ * Instructions come from the request body and are sent to the model as the system
+ * prompt. Strip control characters (which can smuggle prompt-injection payloads or
+ * break prompt formatting) and cap the length before the value reaches the API.
+ */
+const sanitizeInstructions = (value: unknown): string => {
+    if (typeof value !== 'string') return ''
+    return value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').slice(0, MAX_INSTRUCTIONS_LENGTH)
+}
+
 const createAssistant = async (requestBody: any, orgId: string, workspaceId: string): Promise<Assistant> => {
     try {
         const appServer = getRunningExpressApp()
@@ -28,6 +40,7 @@ const createAssistant = async (requestBody: any, orgId: string, workspaceId: str
             throw new InternalFlowiseError(StatusCodes.INTERNAL_SERVER_ERROR, `Invalid request body`)
         }
         const assistantDetails = JSON.parse(requestBody.details)
+        assistantDetails.instructions = sanitizeInstructions(assistantDetails.instructions)
 
         if (requestBody.type === 'CUSTOM') {
             // For CUSTOM assistants the credential field is a client-generated UUID used as an
@@ -330,6 +343,7 @@ const updateAssistant = async (assistantId: string, requestBody: any, workspaceI
             const openAIAssistantId = JSON.parse(assistant.details)?.id
             const body = requestBody
             const assistantDetails = JSON.parse(body.details)
+            assistantDetails.instructions = sanitizeInstructions(assistantDetails.instructions)
             const credential = await appServer.AppDataSource.getRepository(Credential).findOneBy({
                 id: body.credential,
                 workspaceId: workspaceId

@@ -16,6 +16,7 @@ import { IMetricsProvider } from './Interface.Metrics'
 import { OpenTelemetry } from './metrics/OpenTelemetry'
 import { Prometheus } from './metrics/Prometheus'
 import errorHandlerMiddleware from './middlewares/errors'
+import { csrfProtection } from './middlewares/csrf'
 import { NodesPool } from './NodesPool'
 import { QueueManager } from './queue/QueueManager'
 import { ScheduleBeat } from './schedule/ScheduleBeat'
@@ -194,6 +195,9 @@ export class App {
 
         // Parse cookies
         this.app.use(cookieParser())
+
+        // Reject state-changing requests that arrive with the session cookie but from a cross-site origin
+        this.app.use(csrfProtection)
 
         // Liveness endpoint for orchestrators (Azure probes, Docker HEALTHCHECK, k8s): no auth, no session
         this.app.get('/healthz', (_req, res) => {

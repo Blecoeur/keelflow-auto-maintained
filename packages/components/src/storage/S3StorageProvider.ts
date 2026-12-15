@@ -435,7 +435,9 @@ export class S3StorageProvider extends BaseStorageProvider {
 
     private async cleanEmptyS3Folders(prefix: string): Promise<void> {
         try {
-            if (!prefix) return
+            // prefix derives from a request parameter (chatflowId), which Express may
+            // deliver as an array — only ever recurse on a plain string
+            if (typeof prefix !== 'string' || !prefix) return
 
             const listCmd = new ListObjectsV2Command({
                 Bucket: this.bucket,

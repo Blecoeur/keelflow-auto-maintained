@@ -2,6 +2,7 @@ import { IServerSideEventStreamer } from 'keelflow-components'
 import { createClient } from 'redis'
 import logger from '../utils/logger'
 import { createRedisClient } from '../utils/redis'
+import { chatChannel } from './channels'
 
 export class RedisEventPublisher implements IServerSideEventStreamer {
     private redisPublisher: ReturnType<typeof createClient>
@@ -50,14 +51,23 @@ export class RedisEventPublisher implements IServerSideEventStreamer {
     }
 
     private async safePublish(channel: string, message: string) {
+        // The channel name originates from a user-supplied chatId; canonicalize it so a
+        // crafted value can never reach Redis (or the log lines) verbatim.
+        let wireChannel: string
+        try {
+            wireChannel = chatChannel(channel)
+        } catch {
+            logger.warn('[RedisEventPublisher] Refusing to publish: invalid channel name')
+            return
+        }
         if (!this.redisPublisher.isReady) {
-            logger.warn(`[RedisEventPublisher] Cannot publish to channel ${channel}: Redis client not ready`)
+            logger.warn(`[RedisEventPublisher] Cannot publish to channel ${wireChannel}: Redis client not ready`)
             return
         }
         try {
-            await this.redisPublisher.publish(channel, message)
+            await this.redisPublisher.publish(wireChannel, message)
         } catch (error) {
-            logger.error(`[RedisEventPublisher] Error publishing to channel ${channel}:`, { error })
+            logger.error(`[RedisEventPublisher] Error publishing to channel ${wireChannel}:`, { error })
         }
     }
 

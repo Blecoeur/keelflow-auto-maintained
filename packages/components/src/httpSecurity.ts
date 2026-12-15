@@ -296,6 +296,15 @@ async function resolveAndValidate(url: string): Promise<ResolvedTarget> {
     const denyList = getHttpDenyList()
 
     const u = new URL(url)
+    // Only plain HTTP(S) targets are allowed — this also blocks file:, gopher:, etc.
+    // reachable when the URL is user-controlled.
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+        throw new Error(`Unsupported URL protocol: ${u.protocol}`)
+    }
+    // Credentials embedded in the URL would leak to logs and the target host
+    if (u.username || u.password) {
+        throw new Error('URLs with embedded credentials are not allowed')
+    }
     let hostname = u.hostname
     // Strip IPv6 brackets if present
     if (hostname.startsWith('[') && hostname.endsWith(']')) {

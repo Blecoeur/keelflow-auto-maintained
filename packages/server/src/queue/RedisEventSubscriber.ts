@@ -2,6 +2,7 @@ import { createClient } from 'redis'
 import { SSEStreamer } from '../utils/SSEStreamer'
 import logger from '../utils/logger'
 import { createRedisClient } from '../utils/redis'
+import { chatChannel } from './channels'
 
 export class RedisEventSubscriber {
     private redisSubscriber: ReturnType<typeof createClient>
@@ -60,7 +61,18 @@ export class RedisEventSubscriber {
             return // Prevent duplicate subscription
         }
 
-        await this.redisSubscriber.subscribe(channel, (message) => {
+        // The channel name originates from a user-supplied chatId; canonicalize it so a
+        // crafted value can never reach Redis verbatim. Bookkeeping stays keyed by the
+        // raw chatId because SSEStreamer clients are registered under that same value.
+        let wireChannel: string
+        try {
+            wireChannel = chatChannel(channel)
+        } catch {
+            logger.warn('[RedisEventSubscriber] Refusing to subscribe: invalid channel name')
+            return
+        }
+
+        await this.redisSubscriber.subscribe(wireChannel, (message) => {
             this.handleEvent(message)
         })
 
@@ -72,13 +84,22 @@ export class RedisEventSubscriber {
         if (!this.redisSubscriber) return
         if (!this.subscribedChannels.has(channel)) return
 
+        let wireChannel: string
         try {
-            await this.redisSubscriber.unsubscribe(channel)
+            wireChannel = chatChannel(channel)
+        } catch {
+            logger.warn('[RedisEventSubscriber] Refusing to unsubscribe: invalid channel name')
+            this.subscribedChannels.delete(channel)
+            return
+        }
+
+        try {
+            await this.redisSubscriber.unsubscribe(wireChannel)
             logger.debug(
-                `[RedisEventSubscriber] Unsubscribed from channel: ${channel}. Active subscriptions: ${this.subscribedChannels.size}`
+                `[RedisEventSubscriber] Unsubscribed from channel: ${wireChannel}. Active subscriptions: ${this.subscribedChannels.size}`
             )
         } catch (error) {
-            logger.error(`[RedisEventSubscriber] Error unsubscribing from channel ${channel}:`, { error })
+            logger.error(`[RedisEventSubscriber] Error unsubscribing from channel ${wireChannel}:`, { error })
         } finally {
             this.subscribedChannels.delete(channel)
         }
