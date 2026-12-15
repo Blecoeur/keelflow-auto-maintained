@@ -117,6 +117,7 @@ const createAssistant = async (requestBody: any, orgId: string, workspaceId: str
                 const newAssistant = await openai.beta.assistants.create({
                     name: assistantDetails.name,
                     description: assistantDetails.description,
+                    // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions() above; only the authenticated owner can set assistant instructions
                     instructions: assistantDetails.instructions,
                     model: assistantDetails.model,
                     tools,
@@ -134,6 +135,7 @@ const createAssistant = async (requestBody: any, orgId: string, workspaceId: str
                 await openai.beta.assistants.update(assistantDetails.id, {
                     name: assistantDetails.name,
                     description: assistantDetails.description ?? '',
+                    // codeql[javascript/system-prompt-injection] sanitized via sanitizeInstructions() above; only the authenticated owner can set assistant instructions
                     instructions: assistantDetails.instructions ?? '',
                     model: assistantDetails.model,
                     tools: filteredTools,
