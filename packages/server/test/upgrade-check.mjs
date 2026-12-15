@@ -10,6 +10,9 @@ const args = process.argv.slice(2)
 const fromFile = args[1]?.endsWith('.json') ? JSON.parse(readFileSync(args[1], 'utf8')) : undefined
 const base = args[0]
 const { email, password, apiKey, flowName } = fromFile ?? { email: args[1], password: args[2], apiKey: args[3], flowName: args[4] }
+// Flowise only stored per-key permissions from 3.1.4 on; older keys were unrestricted, and
+// Keelflow's AddApiKeyPermission migration grants them the full permission set on upgrade.
+const keyHasOwnPermissions = fromFile?.apiKeyHasPermissions !== false
 let cookie = ''
 
 const call = async (method, path, { body, auth, internal = true } = {}) => {
@@ -65,13 +68,13 @@ const checks = [
         }
     ],
     [
-        'API key from Flowise still works within its permissions',
+        keyHasOwnPermissions ? 'API key from Flowise still works within its permissions' : 'API key from Flowise still works (upgraded to full access)',
         async () => {
             const ok = await call('GET', '/chatflows?type=CHATFLOW', { auth: apiKey, internal: false })
             assert.equal(ok.status, 200, JSON.stringify(ok.data))
             cookie = ''
-            const denied = await call('GET', '/credentials', { auth: apiKey, internal: false })
-            assert.equal(denied.status, 403, JSON.stringify(denied.data))
+            const credentials = await call('GET', '/credentials', { auth: apiKey, internal: false })
+            assert.equal(credentials.status, keyHasOwnPermissions ? 403 : 200, JSON.stringify(credentials.data))
         }
     ]
 ]
