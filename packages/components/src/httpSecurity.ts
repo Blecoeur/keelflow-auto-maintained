@@ -246,6 +246,7 @@ export async function secureFetch(
         const resolved = await resolveAndValidate(currentUrl)
         const agent = createPinnedAgent(resolved, agentOptions)
 
+        // codeql[javascript/request-forgery] currentUrl was validated by resolveAndValidate (protocol/credential checks + deny list on every resolved IP) and the pinned agent forces the connection to the validated IP
         const response = await fetch(currentUrl, { ...currentInit, agent: () => agent })
 
         // If it's a successful response (not a redirect), return it
