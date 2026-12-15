@@ -195,6 +195,11 @@ export class App {
         // Parse cookies
         this.app.use(cookieParser())
 
+        // Liveness endpoint for orchestrators (Azure probes, Docker HEALTHCHECK, k8s): no auth, no session
+        this.app.get('/healthz', (_req, res) => {
+            res.status(200).send('ok')
+        })
+
         // Allow embedding from specified domains.
         const iframeSecurityHeaders = getIframeSecurityHeaders()
         this.app.use((req, res, next) => {
