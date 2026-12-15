@@ -79,7 +79,7 @@ Fixed advisories and hardening are listed in the [changelog](CHANGELOG.md). Ever
 ### Docker
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:sha-3b32434
 ```
 
 Open http://localhost:3000 and create the owner account. Images are built for `linux/amd64` and `linux/arm64`.

@@ -19,7 +19,7 @@ docker pull ghcr.io/<repository-owner>/keelflow@sha256:<digest>
 ## Single container
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:sha-3b32434
 ```
 
 Or with compose:
@@ -35,7 +35,7 @@ If you bind-mount a host folder, it must be writable by uid 1000: `chown -R 1000
 Keep your volume and environment and change only the image:
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.flowise:/home/node/.flowise ghcr.io/blecoeur/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.flowise:/home/node/.flowise ghcr.io/blecoeur/keelflow:sha-3b32434
 ```
 
 Keelflow uses `/home/node/.flowise` while `/home/node/.keelflow` is empty. If your compose file sets `DATABASE_PATH`, `SECRETKEY_PATH`, `LOG_PATH` or `BLOB_STORAGE_PATH`, those keep working as before.

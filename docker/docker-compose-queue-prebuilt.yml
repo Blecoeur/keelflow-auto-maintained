@@ -13,7 +13,7 @@ services:
         restart: always
 
     keelflow:
-        image: ghcr.io/blecoeur/keelflow:latest
+        image: ghcr.io/blecoeur/keelflow:sha-3b32434
         container_name: keelflow-main
         restart: always
         ports:
@@ -159,7 +159,7 @@ services:
             - keelflow-net
 
     keelflow-worker:
-        image: ghcr.io/blecoeur/keelflow:latest
+        image: ghcr.io/blecoeur/keelflow:sha-3b32434
         command: ['worker']
         container_name: keelflow-worker
         restart: always
