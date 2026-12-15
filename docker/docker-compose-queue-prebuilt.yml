@@ -98,7 +98,6 @@ services:
             - PASSWORD_SALT_HASH_ROUNDS=${PASSWORD_SALT_HASH_ROUNDS}
             - SECURE_COOKIES=${SECURE_COOKIES}
 
-
             # METRICS COLLECTION
             - POSTHOG_PUBLIC_API_KEY=${POSTHOG_PUBLIC_API_KEY}
             - ENABLE_METRICS=${ENABLE_METRICS}
@@ -161,9 +160,15 @@ services:
 
     keelflow-worker:
         image: ghcr.io/blecoeur/keelflow:latest
-        command: ["worker"]
+        command: ['worker']
         container_name: keelflow-worker
         restart: always
+        healthcheck:
+            test: ['CMD', 'curl', '-f', 'http://localhost:${PORT:-3000}/healthz']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
         volumes:
             # Container runs as the non-root `node` user, whose home is /home/node.
             - ~/.keelflow:/home/node/.keelflow
@@ -230,7 +235,6 @@ services:
             - APP_URL=${APP_URL}
             - PASSWORD_SALT_HASH_ROUNDS=${PASSWORD_SALT_HASH_ROUNDS}
             - SECURE_COOKIES=${SECURE_COOKIES}
-
 
             # METRICS COLLECTION
             - POSTHOG_PUBLIC_API_KEY=${POSTHOG_PUBLIC_API_KEY}

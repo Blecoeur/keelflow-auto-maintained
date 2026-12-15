@@ -44,7 +44,13 @@ services:
         build:
             context: .. # Build context is still the root
             dockerfile: Dockerfile
-        command: ["worker"]
+        command: ['worker']
+        healthcheck:
+            test: ['CMD', 'curl', '-f', 'http://localhost:${PORT:-3000}/healthz']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
         volumes:
             # Mount same local .keelflow to worker.
             # Container runs as the non-root `node` user, whose home is /home/node.
