@@ -204,7 +204,8 @@
             "yauzl": "3.2.1",
             "zod": "4.6.7",
             "@brave/brave-search-mcp-server>zod": "4.6.7",
-            "follow-redirects": ">=1.16.2"
+            "follow-redirects": ">=1.16.2",
+            "geoip-lite>ip-address": "^10.7.6"
         }
     },
     "engines": {
