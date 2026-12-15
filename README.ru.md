@@ -42,7 +42,7 @@ Keelflow продолжает Flowise 3.1.4: уязвимости закрыты
 ### Docker
 
 ```bash
-docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:latest
+docker run -d --name keelflow -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow ghcr.io/blecoeur/keelflow:sha-3b32434
 ```
 
 Откройте http://localhost:3000 и создайте учётную запись владельца. Образы собираются для `linux/amd64` и `linux/arm64`.
