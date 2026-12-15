@@ -1,0 +1,72 @@
+name: Upgrade from Flowise
+description: Builds a database with the migrations of a given Flowise version, starts Keelflow on it (optionally in queue mode) and runs the upgrade check against the running server.
+inputs:
+    version:
+        description: Flowise npm version to upgrade from (e.g. 3.1.4)
+        required: true
+    db:
+        description: Database type used to build the Flowise database (sqlite or postgres)
+        required: true
+    mode:
+        description: Keelflow run mode for the check (empty = default, queue = worker + server over Redis)
+        required: false
+        default: ''
+    head:
+        description: Commit to check out (defaults to the workflow's sha)
+        required: false
+        default: ''
+    cache:
+        description: Enable the pnpm cache for ordinary CI
+        required: false
+        default: 'true'
+runs:
+    using: composite
+    steps:
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+          with:
+              ref: ${{ inputs.head || github.sha }}
+              persist-credentials: false
+        - name: Fetch flowise@${{ inputs.version }} and unpack it
+          run: |
+              mkdir -p "$RUNNER_TEMP/flowise"
+              cd "$RUNNER_TEMP/flowise"
+              npm pack flowise@${{ inputs.version }} --silent
+              tar xzf flowise-${{ inputs.version }}.tgz
+        - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+          with:
+              version: 10.26.0
+        - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+          with:
+              node-version: 24
+              cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+              package-manager-cache: ${{ inputs.cache == 'true' }}
+        - run: pnpm install --frozen-lockfile
+        - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+          with:
+              name: build
+              path: packages
+        - name: Build the Flowise ${{ inputs.version }} database (${{ inputs.db }}) and run the upgrade check
+          working-directory: packages/server
+          env:
+              FLOWISE_DB: ${{ inputs.db }}
+          run: |
+              # Build the Flowise database with a separate HOME: Flowise's own logger would
+              # otherwise create folders in the home the upgrade is tested on.
+              mkdir -p "$RUNNER_TEMP/builder-home" "$RUNNER_TEMP/home/.keelflow"
+              if [ "$FLOWISE_DB" = "postgres" ]; then
+                  HOME="$RUNNER_TEMP/builder-home" FLOWISE_PACKAGE_DIR="$RUNNER_TEMP/flowise/package" NODE_PATH="$PWD/node_modules" \
+                      node test/upgrade/make-flowise-db.cjs --type postgres "$RUNNER_TEMP/flowise-db.json"
+              else
+                  HOME="$RUNNER_TEMP/builder-home" FLOWISE_PACKAGE_DIR="$RUNNER_TEMP/flowise/package" NODE_PATH="$PWD/node_modules" \
+                      node test/upgrade/make-flowise-db.cjs --type sqlite "$RUNNER_TEMP/home/.flowise" "$RUNNER_TEMP/flowise-db.json"
+              fi
+              # Keelflow must pick up ~/.flowise because ~/.keelflow is empty (sqlite leg)
+              export HOME="$RUNNER_TEMP/home"
+              if [ "${{ inputs.mode }}" = "queue" ]; then
+                  MODE=queue QUEUE_NAME=flowise-queue REDIS_URL="${REDIS_URL:-redis://localhost:6379}" \
+                  PORT=3000 WORKER_PORT=3001 SERVER_LOG="$RUNNER_TEMP/server.log" WORKER_LOG="$RUNNER_TEMP/worker.log" \
+                      bash test/run-with-queue.sh node test/upgrade-check.mjs http://localhost:3000 "$RUNNER_TEMP/flowise-db.json"
+              else
+                  PORT=3000 SERVER_LOG="$RUNNER_TEMP/server.log" \
+                      bash test/run-with-server.sh node test/upgrade-check.mjs http://localhost:3000 "$RUNNER_TEMP/flowise-db.json"
+              fi
