@@ -261,37 +261,86 @@ jobs:
               with:
                   ref: ${{ inputs.head || github.sha }}
                   persist-credentials: false
-            - name: Fetch flowise@3.1.4 and build a database with its migrations
-              run: |
-                  mkdir -p "$RUNNER_TEMP/flowise"
-                  cd "$RUNNER_TEMP/flowise"
-                  npm pack flowise@3.1.4 --silent
-                  tar xzf flowise-3.1.4.tgz
-            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+            - uses: ./.github/actions/upgrade-flowise
               with:
-                  version: 10.26.0
-            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+                  version: '3.1.4'
+                  db: sqlite
+                  cache: ${{ inputs.pr == '' }}
+
+    upgrade-from-flowise-312-postgres:
+        name: Upgrade from Flowise 3.1.2 (Postgres)
+        needs: build
+        if: ${{ !cancelled() && needs.build.result == 'success' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        services:
+            postgres:
+                image: postgres:17
+                env:
+                    POSTGRES_USER: keelflow
+                    POSTGRES_PASSWORD: keelflow
+                    POSTGRES_DB: keelflow
+                ports: ['5432:5432']
+                options: --health-cmd "pg_isready -U keelflow" --health-interval 5s --health-timeout 5s --health-retries 20
+        env:
+            DATABASE_TYPE: postgres
+            DATABASE_HOST: localhost
+            DATABASE_PORT: '5432'
+            DATABASE_USER: keelflow
+            DATABASE_PASSWORD: keelflow
+            DATABASE_NAME: keelflow
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
-                  node-version: 24
-                  cache: ${{ inputs.pr == '' && 'pnpm' || '' }}
-                  package-manager-cache: ${{ inputs.pr == '' }}
-            - run: pnpm install --frozen-lockfile
-            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
+            - uses: ./.github/actions/upgrade-flowise
               with:
-                  name: build
-                  path: packages
-            - name: Start Keelflow on the Flowise data folder and check it
-              working-directory: packages/server
-              run: |
-                  # Build the Flowise database with a separate HOME: Flowise's own logger would
-                  # otherwise create folders in the home the upgrade is tested on.
-                  mkdir -p "$RUNNER_TEMP/builder-home" "$RUNNER_TEMP/home/.keelflow"
-                  HOME="$RUNNER_TEMP/builder-home" FLOWISE_PACKAGE_DIR="$RUNNER_TEMP/flowise/package" NODE_PATH="$PWD/node_modules" \
-                      node test/upgrade/make-flowise-db.cjs "$RUNNER_TEMP/home/.flowise" "$RUNNER_TEMP/flowise-db.json"
-                  # Keelflow must pick up ~/.flowise because ~/.keelflow is empty
-                  export HOME="$RUNNER_TEMP/home"
-                  PORT=3000 SERVER_LOG="$RUNNER_TEMP/server.log" \
-                      bash test/run-with-server.sh node test/upgrade-check.mjs http://localhost:3000 "$RUNNER_TEMP/flowise-db.json"
+                  version: '3.1.2'
+                  db: postgres
+                  cache: ${{ inputs.pr == '' }}
+
+    upgrade-from-flowise-304-sqlite:
+        name: Upgrade from Flowise 3.0.4 (SQLite)
+        needs: build
+        if: ${{ !cancelled() && needs.build.result == 'success' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
+            - uses: ./.github/actions/upgrade-flowise
+              with:
+                  version: '3.0.4'
+                  db: sqlite
+                  cache: ${{ inputs.pr == '' }}
+
+    upgrade-from-flowise-queue:
+        name: Upgrade from Flowise 3.1.4 (SQLite, queue mode)
+        needs: build
+        if: ${{ !cancelled() && needs.build.result == 'success' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        services:
+            redis:
+                image: redis:alpine
+                ports: ['6379:6379']
+                options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+        env:
+            REDIS_URL: redis://localhost:6379
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
+            - uses: ./.github/actions/upgrade-flowise
+              with:
+                  version: '3.1.4'
+                  db: sqlite
+                  mode: queue
+                  cache: ${{ inputs.pr == '' }}
 
     docker:
         name: Docker image builds and starts
@@ -316,7 +365,7 @@ jobs:
 
     notify-autorepo:
         if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.pr != '' }}
-        needs: [validation-request, dependency-audit, build, e2e-sqlite, e2e-postgres, e2e-mysql, e2e-mariadb, upgrade-from-flowise, docker]
+        needs: [validation-request, dependency-audit, build, e2e-sqlite, e2e-postgres, e2e-mysql, e2e-mariadb, upgrade-from-flowise, upgrade-from-flowise-312-postgres, upgrade-from-flowise-304-sqlite, upgrade-from-flowise-queue, docker]
         runs-on: ubuntu-latest
         timeout-minutes: 2
         permissions:
