@@ -10,13 +10,14 @@ updates:
       schedule:
           interval: daily
       cooldown:
-          default-days: 3
-      # Keep npm PRs serialized and auto-rebased: every npm PR rewrites
-      # pnpm-lock.yaml, so parallel open PRs conflict with each other the
-      # moment one of them merges into main. The autorepo controller closes
-      # conflicted PRs so Dependabot recreates them on the current base.
+          default-days: 0
+      # npm PRs are auto-rebased; every npm PR rewrites pnpm-lock.yaml, so
+      # parallel open PRs can conflict when one merges into main. The autorepo
+      # controller closes conflicted PRs so Dependabot recreates them on the
+      # current base. A higher limit lets the security group land without
+      # waiting for every patch PR to merge first.
       rebase-strategy: auto
-      open-pull-requests-limit: 1
+      open-pull-requests-limit: 5
       # Semver majors are NOT ignored and NOT supervised-only: they flow
       # through the ordinary path (auto-merge on green CI, in-place repair if
       # they break it). Only the known-incompatible mistralai minor stays ignored.
