@@ -1,3 +1,4 @@
+import http from 'http'
 import logger from '../utils/logger'
 import { QueueManager } from '../queue/QueueManager'
 import { BaseCommand } from './base'
@@ -17,6 +18,7 @@ export default class Worker extends BaseCommand {
     predictionWorkerId: string
     upsertionWorkerId: string
     scheduleWorkerId: string
+    healthServer: http.Server
 
     async run(): Promise<void> {
         logger.info('Starting Keelflow Worker...')
@@ -58,8 +60,31 @@ export default class Worker extends BaseCommand {
         this.scheduleWorkerId = scheduleWorker.id
         logger.info(`Schedule Worker ${this.scheduleWorkerId} created`)
 
+        // Answer HTTP health probes (Azure, Docker HEALTHCHECK, k8s): the worker itself
+        // serves no API, so it exposes a minimal /healthz endpoint.
+        this.startHealthServer()
+
         // Keep the process running
         process.stdin.resume()
+    }
+
+    startHealthServer() {
+        const port = parseInt(process.env.WORKER_PORT || process.env.PORT || '3000', 10)
+        this.healthServer = http.createServer((req, res) => {
+            if (req.method === 'GET' && (req.url === '/healthz' || req.url === '/healthz/')) {
+                res.writeHead(200, { 'content-type': 'text/plain' })
+                res.end('ok')
+            } else {
+                res.writeHead(404, { 'content-type': 'text/plain' })
+                res.end('not found')
+            }
+        })
+        this.healthServer.on('error', (error) => {
+            logger.error(`Health check server could not listen on port ${port}:`, error)
+        })
+        this.healthServer.listen(port, () => {
+            logger.info(`Health check server listening on port ${port} (GET /healthz)`)
+        })
     }
 
     async prepareData() {
@@ -116,6 +141,11 @@ export default class Worker extends BaseCommand {
             const scheduleWorker = queueManager.getQueue('schedule').getWorker()
             logger.info(`Shutting down Keelflow Schedule Worker ${this.scheduleWorkerId}...`)
             await scheduleWorker.close()
+
+            if (this.healthServer) {
+                logger.info('Shutting down health check server...')
+                await new Promise<void>((resolve) => this.healthServer.close(() => resolve()))
+            }
         } catch (error) {
             logger.error('There was an error shutting down Keelflow Worker...', error)
             await this.failExit()
