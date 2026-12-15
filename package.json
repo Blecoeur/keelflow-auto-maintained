@@ -109,6 +109,7 @@
             "handlebars": "^4.7.9",
             "hono": "^4.13.5",
             "http-proxy-middleware": "3.0.3",
+            "ibm-cloud-sdk-core": "5.4.8",
             "immutable@4": "^4.3.9",
             "ip-address@10": "^10.3.1",
             "joi": "17.13.9",
