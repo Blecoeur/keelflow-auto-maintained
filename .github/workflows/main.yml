@@ -257,11 +257,14 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
             - uses: ./.github/actions/upgrade-flowise
               with:
                   version: '3.1.4'
                   db: sqlite
-                  head: ${{ inputs.head || github.sha }}
                   cache: ${{ inputs.pr == '' }}
 
     upgrade-from-flowise-312-postgres:
@@ -287,11 +290,14 @@ jobs:
             DATABASE_PASSWORD: keelflow
             DATABASE_NAME: keelflow
         steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
             - uses: ./.github/actions/upgrade-flowise
               with:
                   version: '3.1.2'
                   db: postgres
-                  head: ${{ inputs.head || github.sha }}
                   cache: ${{ inputs.pr == '' }}
 
     upgrade-from-flowise-304-sqlite:
@@ -301,11 +307,14 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
             - uses: ./.github/actions/upgrade-flowise
               with:
                   version: '3.0.4'
                   db: sqlite
-                  head: ${{ inputs.head || github.sha }}
                   cache: ${{ inputs.pr == '' }}
 
     upgrade-from-flowise-queue:
@@ -322,12 +331,15 @@ jobs:
         env:
             REDIS_URL: redis://localhost:6379
         steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.head || github.sha }}
+                  persist-credentials: false
             - uses: ./.github/actions/upgrade-flowise
               with:
                   version: '3.1.4'
                   db: sqlite
                   mode: queue
-                  head: ${{ inputs.head || github.sha }}
                   cache: ${{ inputs.pr == '' }}
 
     docker:
