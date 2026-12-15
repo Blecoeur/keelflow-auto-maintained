@@ -194,7 +194,9 @@ export class App {
         this.app.use(cors(getCorsOptions()))
 
         // Parse cookies
-        this.app.use(cookieParser()) // codeql[js/missing-token-validation] the session-cookie CSRF guard (csrfProtection: Origin/Referer + Sec-Fetch-Site, SameSite=lax cookie) is registered immediately below
+        // the session-cookie CSRF guard (csrfProtection: Origin/Referer + Sec-Fetch-Site, SameSite=lax cookie)
+        // is registered immediately below
+        this.app.use(cookieParser()) // codeql[js/missing-token-validation]
 
         // Reject state-changing requests that arrive with the session cookie but from a cross-site origin
         this.app.use(csrfProtection)
