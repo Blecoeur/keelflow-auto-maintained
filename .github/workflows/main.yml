@@ -63,7 +63,13 @@ jobs:
                   gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA?per_page=1" |
                     jq -e '.files | length > 0 and length < 300 and all(.[];
                       ([.filename, .previous_filename // ""] | all(.[];
-                        (startswith(".github/") or startswith(".husky/") or
+                        ((. == ".github/workflows/main.yml") or
+                        (. == ".github/workflows/autorepo.yml") or
+                        (. == ".github/workflows/autorepo-repair.yml") or
+                        (. == ".github/workflows/maintenance-ci.yml") or
+                        startswith(".github/scripts/") or
+                        (. == ".github/autorepo.json") or
+                        startswith(".husky/") or
                         test("(^|/)(test|tests|__tests__)/|\\.(spec|test)\\.")) | not)))'
 
     dependency-audit:
