@@ -6,7 +6,7 @@
 # Pinned by digest: node:24-alpine manifest list sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 
 # ---------- build ----------
-FROM node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
+FROM node@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
 
 RUN apk add --no-cache libc6-compat python3 make g++ build-base cairo-dev pango-dev git && \
     npm install -g pnpm@10.26.0
@@ -27,7 +27,7 @@ RUN pnpm install --frozen-lockfile && \
     rm -rf /app/src /app/test
 
 # ---------- runtime ----------
-FROM node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+FROM node@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff
 
 # chromium for the Puppeteer/Playwright document loaders; cairo/pango for canvas
 RUN apk add --no-cache libc6-compat chromium curl cairo pango
