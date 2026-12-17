@@ -27,7 +27,7 @@ import { UsageCacheManager } from './UsageCacheManager'
 import { getEncryptionKey, getNodeModulesPackagePath } from './utils'
 import { API_KEY_BLACKLIST_URLS, WHITELIST_URLS } from './utils/constants'
 import logger, { expressRequestLogger } from './utils/logger'
-import { RateLimiterManager } from './utils/rateLimit'
+import { RateLimiterManager, publicRouteRateLimiter } from './utils/rateLimit'
 import { SSEStreamer } from './utils/SSEStreamer'
 import { Telemetry } from './utils/telemetry'
 import { validateAPIKey } from './utils/validateKey'
@@ -315,7 +315,7 @@ export class App {
         this.app.use('/', express.static(uiBuildPath))
 
         // All other requests not handled will return React app
-        this.app.use((req: Request, res: Response) => {
+        this.app.use(publicRouteRateLimiter, (req: Request, res: Response) => {
             res.sendFile(uiHtmlPath)
         })
 

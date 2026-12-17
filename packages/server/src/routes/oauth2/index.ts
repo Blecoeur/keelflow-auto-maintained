@@ -66,12 +66,13 @@ import { InternalFlowiseError } from '../../errors/internalFlowiseError'
 import { decryptCredentialData, encryptCredentialData } from '../../utils'
 import { getRunningExpressApp } from '../../utils/getRunningExpressApp'
 import { extractOAuth2TokenFields, validateOAuth2Url } from '../../utils/oauth2Security'
+import { authRouteRateLimiter } from '../../utils/rateLimit'
 import { generateErrorPage, generateSuccessPage } from './templates'
 
 const router = express.Router()
 
 // Initiate OAuth2 authorization flow
-router.post('/authorize/:credentialId', async (req: Request, res: Response, next: NextFunction) => {
+router.post('/authorize/:credentialId', authRouteRateLimiter, async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { credentialId } = req.params
         const workspaceId = getActiveWorkspaceIdForRequest(req)
@@ -166,7 +167,7 @@ router.post('/authorize/:credentialId', async (req: Request, res: Response, next
 })
 
 // OAuth2 callback endpoint
-router.get('/callback', async (req: Request, res: Response) => {
+router.get('/callback', authRouteRateLimiter, async (req: Request, res: Response) => {
     try {
         const { code, state, error, error_description } = req.query
 
@@ -335,7 +336,7 @@ router.get('/callback', async (req: Request, res: Response) => {
 })
 
 // Refresh OAuth2 access token
-router.post('/refresh/:credentialId', async (req: Request, res: Response, next: NextFunction) => {
+router.post('/refresh/:credentialId', authRouteRateLimiter, async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { credentialId } = req.params
 

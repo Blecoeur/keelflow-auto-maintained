@@ -201,3 +201,33 @@ export class RateLimiterManager {
         }
     }
 }
+
+const parsePositiveIntEnv = (value: string | undefined, fallback: number): number => {
+    const parsed = parseInt(value ?? '', 10)
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
+}
+
+/**
+ * Rate limiter for public, unauthenticated routes (node/credential icons, SPA fallback).
+ * Generous defaults; override with RATE_LIMIT_PUBLIC_WINDOW_MS / RATE_LIMIT_PUBLIC_MAX.
+ */
+export const publicRouteRateLimiter = rateLimit({
+    windowMs: parsePositiveIntEnv(process.env.RATE_LIMIT_PUBLIC_WINDOW_MS, 60 * 1000),
+    max: parsePositiveIntEnv(process.env.RATE_LIMIT_PUBLIC_MAX, 120),
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: 'Too many requests, please try again later.'
+})
+
+/**
+ * Stricter rate limiter for authorization-sensitive endpoints
+ * (OAuth2 flows, API key verification, MCP server mutations).
+ * Override with RATE_LIMIT_AUTH_WINDOW_MS / RATE_LIMIT_AUTH_MAX.
+ */
+export const authRouteRateLimiter = rateLimit({
+    windowMs: parsePositiveIntEnv(process.env.RATE_LIMIT_AUTH_WINDOW_MS, 60 * 1000),
+    max: parsePositiveIntEnv(process.env.RATE_LIMIT_AUTH_MAX, 20),
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: 'Too many requests, please try again later.'
+})
