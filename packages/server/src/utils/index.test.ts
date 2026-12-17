@@ -110,6 +110,27 @@ jest.mock('keelflow-components', () => {
                 .join('\n'),
         getDataDir: () => process.env.KEELFLOW_HOME || require('path').join(require('os').homedir(), '.keelflow'),
         getEncryptionKeyPath: () => process.env.KEELFLOW_TEST_KEY_PATH || require('path').join(require('os').tmpdir(), 'encryption.key'),
+        // Faithful replicas of the AES-256-GCM/scrypt helpers (with legacy crypto-js fallback)
+        encryptData: (plainText: string, encryptKey: string): string => {
+            const { createCipheriv, randomBytes, scryptSync } = require('crypto')
+            const iv = randomBytes(12)
+            const key = scryptSync(encryptKey, 'keelflow-credential-encryption-v2', 32)
+            const cipher = createCipheriv('aes-256-gcm', key, iv)
+            const ciphertext = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()])
+            return `v2:${iv.toString('base64')}:${cipher.getAuthTag().toString('base64')}:${ciphertext.toString('base64')}`
+        },
+        decryptData: (encryptedData: string, encryptKey: string): string => {
+            if (encryptedData.startsWith('v2:')) {
+                const { createDecipheriv, scryptSync } = require('crypto')
+                const [, ivB64, tagB64, dataB64] = encryptedData.split(':')
+                const key = scryptSync(encryptKey, 'keelflow-credential-encryption-v2', 32)
+                const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(ivB64, 'base64'))
+                decipher.setAuthTag(Buffer.from(tagB64, 'base64'))
+                return Buffer.concat([decipher.update(Buffer.from(dataB64, 'base64')), decipher.final()]).toString('utf8')
+            }
+            const { AES, enc } = require('crypto-js')
+            return AES.decrypt(encryptedData, encryptKey).toString(enc.Utf8)
+        },
         StorageProviderFactory: { getProvider: () => ({ getMulterStorage: () => ({}) }) }
     }
 })

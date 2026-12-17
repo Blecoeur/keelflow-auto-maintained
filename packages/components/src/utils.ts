@@ -9,6 +9,7 @@ import { TextSplitter } from '@langchain/textsplitters'
 import axios from 'axios'
 import { load } from 'cheerio'
 import { AES, enc } from 'crypto-js'
+import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypto'
 import * as fs from 'fs'
 import { JSDOM } from 'jsdom'
 import JSON5 from 'json5'
@@ -598,6 +599,48 @@ const getEncryptionKey = async (): Promise<string> => {
     }
 }
 
+const CREDENTIAL_CIPHER_ALGO = 'aes-256-gcm'
+const CREDENTIAL_KEY_SALT = 'keelflow-credential-encryption-v2'
+const ENCRYPTED_V2_PREFIX = 'v2:'
+
+/**
+ * Derives a 32-byte key from the stored encryption key using scrypt.
+ * The stored key is high-entropy random, so a fixed salt is sufficient here;
+ * scrypt supplies the computational effort that crypto-js' MD5-based KDF lacks.
+ */
+const deriveCredentialKey = (encryptKey: string): Buffer => scryptSync(encryptKey, CREDENTIAL_KEY_SALT, 32)
+
+/**
+ * Encrypts a string with AES-256-GCM using a scrypt-derived key and a random IV.
+ * Output format: v2:<iv>:<authTag>:<ciphertext> (all base64)
+ * @param {string} plainText
+ * @param {string} encryptKey
+ * @returns {string}
+ */
+export const encryptData = (plainText: string, encryptKey: string): string => {
+    const iv = randomBytes(12)
+    const cipher = createCipheriv(CREDENTIAL_CIPHER_ALGO, deriveCredentialKey(encryptKey), iv)
+    const ciphertext = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()])
+    return `${ENCRYPTED_V2_PREFIX}${iv.toString('base64')}:${cipher.getAuthTag().toString('base64')}:${ciphertext.toString('base64')}`
+}
+
+/**
+ * Decrypts data produced by encryptData. Falls back to the legacy crypto-js
+ * passphrase format so credentials stored by older versions stay readable.
+ * @param {string} encryptedData
+ * @param {string} encryptKey
+ * @returns {string}
+ */
+export const decryptData = (encryptedData: string, encryptKey: string): string => {
+    if (encryptedData.startsWith(ENCRYPTED_V2_PREFIX)) {
+        const [, ivB64, tagB64, dataB64] = encryptedData.split(':')
+        const decipher = createDecipheriv(CREDENTIAL_CIPHER_ALGO, deriveCredentialKey(encryptKey), Buffer.from(ivB64, 'base64'))
+        decipher.setAuthTag(Buffer.from(tagB64, 'base64'))
+        return Buffer.concat([decipher.update(Buffer.from(dataB64, 'base64')), decipher.final()]).toString('utf8')
+    }
+    return AES.decrypt(encryptedData, encryptKey).toString(enc.Utf8)
+}
+
 /**
  * Decrypt credential data
  * @param {string} encryptedData
@@ -622,8 +665,7 @@ export const decryptCredentialData = async (encryptedData: string): Promise<ICom
                 }
             } else {
                 const encryptKey = await getEncryptionKey()
-                const decryptedData = AES.decrypt(encryptedData, encryptKey)
-                decryptedDataStr = decryptedData.toString(enc.Utf8)
+                decryptedDataStr = decryptData(encryptedData, encryptKey)
             }
         } catch (error) {
             console.error(error)
@@ -635,8 +677,7 @@ export const decryptCredentialData = async (encryptedData: string): Promise<ICom
         // input can produce invalid UTF-8; treat it as absent credentials.
         const encryptKey = await getEncryptionKey()
         try {
-            const decryptedData = AES.decrypt(encryptedData, encryptKey)
-            decryptedDataStr = decryptedData.toString(enc.Utf8)
+            decryptedDataStr = decryptData(encryptedData, encryptKey)
         } catch {
             return {}
         }
