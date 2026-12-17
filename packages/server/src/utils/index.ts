@@ -33,6 +33,8 @@ import {
     getInputVariables,
     handleEscapeCharacters,
     getEncryptionKeyPath,
+    decryptData,
+    encryptData,
     ICommonObject,
     IDatabaseEntity,
     IMessage,
@@ -42,7 +44,6 @@ import {
     getDataDir
 } from 'keelflow-components'
 import { randomBytes } from 'crypto'
-import { AES, enc } from 'crypto-js'
 
 import { ChatFlow } from '../database/entities/ChatFlow'
 import { ChatMessage } from '../database/entities/ChatMessage'
@@ -1597,7 +1598,7 @@ export const getEncryptionKey = async (): Promise<string> => {
  */
 export const encryptCredentialData = async (plainDataObj: ICredentialDataDecrypted): Promise<string> => {
     const encryptKey = await getEncryptionKey()
-    return AES.encrypt(JSON.stringify(plainDataObj), encryptKey).toString()
+    return encryptData(JSON.stringify(plainDataObj), encryptKey)
 }
 
 /**
@@ -1628,8 +1629,7 @@ export const decryptCredentialData = async (
                 }
             } else {
                 const encryptKey = await getEncryptionKey()
-                const decryptedData = AES.decrypt(encryptedData, encryptKey)
-                decryptedDataStr = decryptedData.toString(enc.Utf8)
+                decryptedDataStr = decryptData(encryptedData, encryptKey)
             }
         } catch (error) {
             console.error(error)
@@ -1638,8 +1638,7 @@ export const decryptCredentialData = async (
     } else {
         const encryptKey = await getEncryptionKey()
         try {
-            const decryptedData = AES.decrypt(encryptedData, encryptKey)
-            decryptedDataStr = decryptedData.toString(enc.Utf8)
+            decryptedDataStr = decryptData(encryptedData, encryptKey)
         } catch {
             return {}
         }

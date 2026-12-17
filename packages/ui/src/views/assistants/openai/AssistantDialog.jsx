@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom'
+import DOMPurify from 'dompurify'
 import PropTypes from 'prop-types'
 import { useState, useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -135,7 +136,8 @@ const AssistantDialog = ({ show, dialogProps, onCancel, onConfirm, setError }) =
             const parsed = new URL(url, window.location.origin)
             // Only allow http and https protocols
             if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-                return url
+                // Run through DOMPurify so the value is treated as sanitized before reaching the DOM
+                return DOMPurify.sanitize(parsed.href)
             }
         } catch (e) {
             // Invalid URL
