@@ -1,6 +1,6 @@
 import { Document } from '@langchain/core/documents'
 import { BufferLoader } from '@langchain/classic/document_loaders/fs/buffer'
-import { parseOfficeAsync } from 'officeparser'
+import { parseOffice } from 'officeparser'
 
 /**
  * Document loader that uses officeparser to load Word documents.
@@ -33,7 +33,8 @@ export class WordLoader extends BufferLoader {
 
         try {
             // Use officeparser to extract text from Word document
-            const data = await parseOfficeAsync(raw)
+            const ast = await parseOffice(raw)
+            const data: string = (await ast.to('text')).value
 
             if (typeof data === 'string' && data.trim()) {
                 // Split content by common page/section separators
