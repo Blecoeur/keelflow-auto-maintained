@@ -24,7 +24,9 @@ module.exports = {
 
     // Keep skipping node_modules except the ESM-only packages pulled in by sanitize-html
     // and uuid (ESM-only since v14).
-    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(htmlparser2|entities|domhandler|domutils|domelementtype|dom-serializer|uuid)(@|/))'],
+    transformIgnorePatterns: [
+        'node_modules/(?!(.pnpm/)?(htmlparser2|entities|domhandler|domutils|domelementtype|dom-serializer|uuid)(@|/))'
+    ],
 
     // Regular expression to find test files
     testRegex: '.*\\.test\\.tsx?$',
