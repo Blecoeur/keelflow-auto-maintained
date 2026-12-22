@@ -16,8 +16,9 @@ module.exports = {
             }
         ]
     },
-    // Keep skipping node_modules except the ESM-only css-what pulled in by cheerio.
-    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(css-what)(@|/))'],
+    // Keep skipping node_modules except the ESM-only css-what pulled in by cheerio
+    // and uuid (ESM-only since v14).
+    transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?(css-what|uuid)(@|/))'],
     testRegex: '(/__tests__/.*|(\\.|/)(test|spec))\\.tsx?$',
     moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
     verbose: true,
