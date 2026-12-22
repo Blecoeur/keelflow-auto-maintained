@@ -328,7 +328,7 @@ importers:
         version: 1.0.3(@babel/core@7.29.19)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(encoding@0.1.13)
       '@langchain/classic':
         specifier: 1.0.67
-        version: 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
+        version: 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/cloudflare':
         specifier: 1.0.1
         version: 1.0.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
@@ -337,7 +337,7 @@ importers:
         version: 1.0.2(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
       '@langchain/community':
         specifier: 1.1.29
-        version: 1.1.29(e95856038945739ea1ce2a983c621769)
+        version: 1.1.29(a375803f61a2ee102a81cd59931b3c55)
       '@langchain/core':
         specifier: 1.5.4
         version: 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -394,7 +394,7 @@ importers:
         version: 1.3.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@mem0/community':
         specifier: ^0.0.1
-        version: 0.0.1(ad930b0efc92235bc4d40a026b2260bd)
+        version: 0.0.1(d144eaff747c85ee2cd2d1de4a96e056)
       '@mendable/firecrawl-js':
         specifier: ^1.18.2
         version: 1.25.1
@@ -613,7 +613,7 @@ importers:
         version: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
       mysql2:
         specifier: ^3.23.1
-        version: 3.24.6(@types/node@18.19.23)
+        version: 3.25.0(@types/node@18.19.23)
       neo4j-driver:
         specifier: ^5.26.0
         version: 5.27.0
@@ -639,8 +639,8 @@ importers:
         specifier: 6.19.0
         version: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
       papaparse:
-        specifier: ^5.4.1
-        version: 5.4.1
+        specifier: ^5.7.1
+        version: 5.7.1
       pdf-parse:
         specifier: ^1.1.4
         version: 1.1.4
@@ -676,10 +676,10 @@ importers:
         version: 3.0.1(@cfworker/json-schema@4.1.9)(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       typeorm:
         specifier: ^0.3.31
-        version: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+        version: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       uuid:
         specifier: ^14.0.0
-        version: 14.0.0
+        version: 14.0.1
       vm2:
         specifier: 3.12.2
         version: 3.12.2
@@ -911,7 +911,7 @@ importers:
         version: 3.0.1(@aws-sdk/client-s3@3.1065.0)
       mysql2:
         specifier: ^3.23.1
-        version: 3.24.6(@types/node@18.19.23)
+        version: 3.25.0(@types/node@18.19.23)
       nanoid:
         specifier: ^3.3.18
         version: 3.3.20
@@ -950,10 +950,10 @@ importers:
         version: 7.2.5
       typeorm:
         specifier: ^0.3.31
-        version: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.4.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.7.0)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+        version: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.4.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.7.0)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       uuid:
         specifier: ^14.0.0
-        version: 14.0.0
+        version: 14.0.1
       winston:
         specifier: ^3.9.0
         version: 3.12.0
@@ -1257,7 +1257,7 @@ importers:
         version: 6.3.7
       uuid:
         specifier: ^14.0.0
-        version: 14.0.0
+        version: 14.0.1
       yup:
         specifier: ^0.32.9
         version: 0.32.11
@@ -3619,6 +3619,9 @@ packages:
 
   '@codemirror/view@6.44.3':
     resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
+
+  '@codemirror/view@6.44.4':
+    resolution: {integrity: sha512-maYm2JmzsFS2M48pVUJrWpUFb3DSt8NrmQXOhkov0poun+2ZWfVMm+46DhBmafTW1vK52pxXD7CMBZfhNMr8lA==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -11049,8 +11052,8 @@ packages:
   electron-to-chromium@1.5.492:
     resolution: {integrity: sha512-4uMs7omhajKiud0GqALLTazS/zyvHLTLmDWVTR+e6BnyJo5bSNrph/JoRWEFJJmY75ct9hCiSGsbFF9fLe5gDw==}
 
-  electron-to-chromium@1.5.513:
-    resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
+  electron-to-chromium@1.5.514:
+    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
 
   emittery@0.10.2:
     resolution: {integrity: sha512-aITqOwnLanpHLNXZJENbOgjUBeHocD+xsSJmNrjovKBW5HbSpW3d1pEls7GFQPUWXiwG9+0P4GtHfEqC/4M0Iw==}
@@ -14556,18 +14559,14 @@ packages:
     resolution: {integrity: sha512-WWdIxpyjEn+FhQJQQv9aQAYlHoNVdzIzUySNV1gHUPDSdZJ3yZn7pAAbQcV7B56Mvu881q9FZV+0Vx2xC44VWA==}
     engines: {node: ^18.17.0 || >=20.5.0}
 
-  mysql2@3.24.6:
-    resolution: {integrity: sha512-enu73KhbAua2L3dIxjc6qg6ZJ7H3pt1BImZASWNWY5xSsmJ1ZuUPULTDGXgmJbI61vb+nJAG19IZclIq19UidQ==}
+  mysql2@3.25.0:
+    resolution: {integrity: sha512-uImBgrg4QjhwsTPT345hT0hBV55/QVX14AaO9J2H9qpVck6OCJ6w/j4tARZLdR0O0K91qtoE1C8YfTqg/I3j+A==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
 
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
-
-  named-placeholders@1.1.6:
-    resolution: {integrity: sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==}
-    engines: {node: '>=8.0.0'}
 
   nan@2.22.2:
     resolution: {integrity: sha512-DANghxFkS1plDdRsX0X9pm0Z6SJNN6gBdtXfanwoZ8hooC5gosGFSBGRYHUVPz1asKA/kMRqDRdHrluZ61SpBQ==}
@@ -15073,8 +15072,8 @@ packages:
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
 
-  papaparse@5.4.1:
-    resolution: {integrity: sha512-HipMsgJkZu8br23pW15uvo6sib6wne/4woLZPlFf3rpDyMe9ywEXUsuD7+6K9PRkJlVT51j/sCOYDKGGS3ZJrw==}
+  papaparse@5.7.1:
+    resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
 
   param-case@3.0.4:
     resolution: {integrity: sha512-RXlj7zCYokReqWpOPH9oYivUzLYZ5vAPIfEmCTNViosC78F8F0H9y7T7gG2M39ymgutxF5gcFEsyZQSph9Bp3A==}
@@ -17244,8 +17243,8 @@ packages:
   sprintf-js@1.1.3:
     resolution: {integrity: sha512-Oo+0REFV59/rz3gfJNKQiBlwfHaSESl1pcGyABQsnnIfWOFt6JNj5gCog2U6MLZ//IGYD+nA8nI+mTShREReaA==}
 
-  sql-escaper@1.5.2:
-    resolution: {integrity: sha512-6CKD38c31SENivxOADeMNLdukOnUxUcflKtzVWzace7Riv1v7cAEym5Cx9Q7gYZ3ezIJI7ZpqecQq8cqNeSSFg==}
+  sql-escaper@1.10.5:
+    resolution: {integrity: sha512-DotNgN3M23/3vqZnryYwphKRx5gzKLgc/9jVQ73ZaD3JkgTvqLJh2dc+pXH//EbLbvORU9ibedWFbKUN389EFg==}
     engines: {bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0'}
 
   sql-highlight@6.1.0:
@@ -18351,8 +18350,8 @@ packages:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
 
-  uuid@14.0.0:
-    resolution: {integrity: sha512-Qo+uWgilfSmAhXCMav1uYFynlQO7fMFiMVZsQqZRMIXp0O7rR7qjkj+cPvBHLgBqi960QCoo/PH2/6ZtVqKvrg==}
+  uuid@14.0.1:
+    resolution: {integrity: sha512-6ZxzVpzDXDa3bJWaHilVayA+BH/1zmxCJoVgvmqJnid/gPoKHxUrS/aC/T6LGQtNHT+XHG9fXPJB4d+IrU30Ew==}
     hasBin: true
 
   uuid@3.4.0:
@@ -23146,13 +23145,6 @@ snapshots:
       '@codemirror/view': 6.43.15
       '@lezer/common': 1.2.1
 
-  '@codemirror/autocomplete@6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/common@1.2.1)':
-    dependencies:
-      '@codemirror/language': 6.10.1
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
-      '@lezer/common': 1.2.1
-
   '@codemirror/autocomplete@6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/common@1.5.7)':
     dependencies:
       '@codemirror/language': 6.10.1
@@ -23160,11 +23152,18 @@ snapshots:
       '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.7
 
+  '@codemirror/autocomplete@6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.4)(@lezer/common@1.2.1)':
+    dependencies:
+      '@codemirror/language': 6.10.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.4
+      '@lezer/common': 1.2.1
+
   '@codemirror/commands@6.11.2':
     dependencies:
       '@codemirror/language': 6.10.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
       '@lezer/common': 1.5.7
 
   '@codemirror/commands@6.3.3':
@@ -23239,7 +23238,7 @@ snapshots:
   '@codemirror/search@6.5.6':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
       crelt: 1.0.7
 
   '@codemirror/state@6.4.1': {}
@@ -23252,7 +23251,7 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.10.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
       '@lezer/highlight': 1.2.5
 
   '@codemirror/view@6.43.15':
@@ -23263,6 +23262,13 @@ snapshots:
       w3c-keyname: 2.2.8
 
   '@codemirror/view@6.44.3':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      crelt: 1.0.7
+      style-mod: 4.1.5
+      w3c-keyname: 2.2.8
+
+  '@codemirror/view@6.44.4':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -23413,7 +23419,7 @@ snapshots:
       safe-buffer: 5.2.1
       tough-cookie: 4.1.3
       tunnel-agent: 0.6.0
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@cypress/xvfb@1.2.4(supports-color@8.1.1)':
     dependencies:
@@ -23843,7 +23849,7 @@ snapshots:
       on-finished: 2.4.1
       pumpify: 2.0.1
       stream-events: 1.0.5
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -23875,7 +23881,7 @@ snapshots:
       p-limit: 3.1.0
       retry-request: 7.0.2(encoding@0.1.13)
       teeny-request: 9.0.0(encoding@0.1.13)
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -25081,7 +25087,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@langchain/classic@1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
+  '@langchain/classic@1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/openai': 1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -25095,7 +25101,7 @@ snapshots:
     optionalDependencies:
       cheerio: 1.0.0-rc.12
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - '@opentelemetry/exporter-trace-otlp-proto'
@@ -25106,17 +25112,17 @@ snapshots:
   '@langchain/cloudflare@1.0.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@langchain/cohere@1.0.2(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       cohere-ai: 7.20.0
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - aws-crt
 
-  '@langchain/community@0.3.49(da830d9031b7f13cb38ee361e328b8c3)':
+  '@langchain/community@0.3.49(dd79bdaec01fb3a13605c1ccf1e5694f)':
     dependencies:
       '@browserbasehq/stagehand': 1.9.0(@playwright/test@1.65.1)(@types/node@18.19.23)(bufferutil@4.0.8)(deepmerge@4.3.1)(dotenv@16.4.5)(encoding@0.1.13)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(utf-8-validate@6.0.4)(zod@4.6.7)
       '@ibm-cloud/watsonx-ai': 1.7.18
@@ -25128,10 +25134,10 @@ snapshots:
       flat: 5.0.2
       ibm-cloud-sdk-core: 5.9.8
       js-yaml: 4.3.3
-      langchain: 0.3.37(9fe600b7c84445de712844340e16f29e)
+      langchain: 0.3.37(06888c0c39235645fb4dc206017c6d9f)
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       openai: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     optionalDependencies:
       '@aws-crypto/sha256-js': 5.2.0
@@ -25181,7 +25187,7 @@ snapshots:
       mammoth: 1.13.1
       mem0ai: 2.1.16(@anthropic-ai/sdk@0.73.0(zod@4.6.7))(@google/genai@0.7.0(bufferutil@4.0.8)(encoding@0.1.13)(utf-8-validate@6.0.4))(@mistralai/mistralai@1.14.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@qdrant/js-client-rest@1.18.0(typescript@5.5.2))(@supabase/supabase-js@2.39.8(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@types/jest@29.5.14)(@types/pg@8.11.2)(@types/sqlite3@3.1.11)(groq-sdk@1.1.2)(neo4j-driver@5.27.0)(ollama@0.5.11)(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
-      mysql2: 3.24.6(@types/node@18.19.23)
+      mysql2: 3.25.0(@types/node@18.19.23)
       neo4j-driver: 5.27.0
       notion-to-md: 3.1.10(encoding@0.1.13)
       officeparser: 8.0.0(encoding@0.1.13)(puppeteer@20.9.0(bufferutil@4.0.8)(encoding@0.1.13)(typescript@5.5.2)(utf-8-validate@6.0.4))
@@ -25193,7 +25199,7 @@ snapshots:
       redis: 4.6.13
       replicate: 0.31.1
       srt-parser-2: 1.2.3
-      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       weaviate-client: 3.12.0(encoding@0.1.13)
       ws: 8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
     transitivePeerDependencies:
@@ -25217,11 +25223,11 @@ snapshots:
       - handlebars
       - peggy
 
-  '@langchain/community@1.1.29(e95856038945739ea1ce2a983c621769)':
+  '@langchain/community@1.1.29(a375803f61a2ee102a81cd59931b3c55)':
     dependencies:
       '@browserbasehq/stagehand': 1.9.0(@playwright/test@1.65.1)(@types/node@18.19.23)(bufferutil@4.0.8)(deepmerge@4.3.1)(dotenv@16.4.5)(encoding@0.1.13)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(utf-8-validate@6.0.4)(zod@4.6.7)
       '@ibm-cloud/watsonx-ai': 1.7.18
-      '@langchain/classic': 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
+      '@langchain/classic': 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/openai': 1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       binary-extensions: 2.3.0
@@ -25231,7 +25237,7 @@ snapshots:
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       math-expression-evaluator: 2.0.7
       openai: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     optionalDependencies:
       '@aws-crypto/sha256-js': 5.2.0
@@ -25278,7 +25284,7 @@ snapshots:
       mammoth: 1.13.1
       mem0ai: 2.1.16(@anthropic-ai/sdk@0.73.0(zod@4.6.7))(@google/genai@0.7.0(bufferutil@4.0.8)(encoding@0.1.13)(utf-8-validate@6.0.4))(@mistralai/mistralai@1.14.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@qdrant/js-client-rest@1.18.0(typescript@5.5.2))(@supabase/supabase-js@2.39.8(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@types/jest@29.5.14)(@types/pg@8.11.2)(@types/sqlite3@3.1.11)(groq-sdk@1.1.2)(neo4j-driver@5.27.0)(ollama@0.5.11)(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
-      mysql2: 3.24.6(@types/node@18.19.23)
+      mysql2: 3.25.0(@types/node@18.19.23)
       neo4j-driver: 5.27.0
       notion-to-md: 3.1.10(encoding@0.1.13)
       officeparser: 8.0.0(encoding@0.1.13)(puppeteer@20.9.0(bufferutil@4.0.8)(encoding@0.1.13)(typescript@5.5.2)(utf-8-validate@6.0.4))
@@ -25290,7 +25296,7 @@ snapshots:
       redis: 4.6.13
       replicate: 0.31.1
       srt-parser-2: 1.2.3
-      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       weaviate-client: 3.12.0(encoding@0.1.13)
       ws: 8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
     transitivePeerDependencies:
@@ -25349,7 +25355,7 @@ snapshots:
   '@langchain/google-common@2.1.15(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@langchain/google-gauth@2.1.15(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
@@ -25363,7 +25369,7 @@ snapshots:
     dependencies:
       '@google/generative-ai': 0.24.1
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@langchain/google-vertexai@2.1.15(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
@@ -25382,14 +25388,14 @@ snapshots:
   '@langchain/langgraph-checkpoint@1.0.0(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@langchain/langgraph-sdk@1.6.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(react-dom@18.2.0(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
-      uuid: 14.0.0
+      uuid: 14.0.1
     optionalDependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       react: 18.3.1
@@ -25398,7 +25404,7 @@ snapshots:
   '@langchain/langgraph@0.0.22(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - '@opentelemetry/exporter-trace-otlp-proto'
@@ -25412,7 +25418,7 @@ snapshots:
       '@langchain/langgraph-checkpoint': 1.0.0(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
       '@langchain/langgraph-sdk': 1.6.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(react-dom@18.2.0(react@18.3.1))(react@18.3.1)
       '@standard-schema/spec': 1.1.0
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     optionalDependencies:
       zod-to-json-schema: 3.25.2(zod@4.6.7)
@@ -25445,7 +25451,7 @@ snapshots:
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       ollama: 0.6.3
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   '@langchain/openai@1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
@@ -25492,7 +25498,7 @@ snapshots:
   '@langchain/weaviate@0.2.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(encoding@0.1.13)':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
       weaviate-client: 3.12.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
@@ -25601,13 +25607,13 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@mem0/community@0.0.1(ad930b0efc92235bc4d40a026b2260bd)':
+  '@mem0/community@0.0.1(d144eaff747c85ee2cd2d1de4a96e056)':
     dependencies:
-      '@langchain/community': 0.3.49(da830d9031b7f13cb38ee361e328b8c3)
+      '@langchain/community': 0.3.49(dd79bdaec01fb3a13605c1ccf1e5694f)
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       axios: 1.20.0(debug@4.4.3)
       mem0ai: 2.1.16(@anthropic-ai/sdk@0.73.0(zod@4.6.7))(@google/genai@0.7.0(bufferutil@4.0.8)(encoding@0.1.13)(utf-8-validate@6.0.4))(@mistralai/mistralai@1.14.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@qdrant/js-client-rest@1.18.0(typescript@5.5.2))(@supabase/supabase-js@2.39.8(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@types/jest@29.5.14)(@types/pg@8.11.2)(@types/sqlite3@3.1.11)(groq-sdk@1.1.2)(neo4j-driver@5.27.0)(ollama@0.5.11)(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     transitivePeerDependencies:
       - '@anthropic-ai/sdk'
@@ -29439,7 +29445,7 @@ snapshots:
       readable-stream: 2.3.8
       request: 2.88.2
       underscore: 1.13.8
-      uuid: 14.0.0
+      uuid: 14.0.1
       validator: 13.15.35
       xml2js: 0.5.0
       xmlbuilder: 9.0.7
@@ -29784,7 +29790,7 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.513
+      electron-to-chromium: 1.5.514
       node-releases: 2.0.70
       update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
@@ -29839,7 +29845,7 @@ snapshots:
       node-abort-controller: 3.1.1
       semver: 7.7.1
       tslib: 2.9.1
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - supports-color
 
@@ -30202,13 +30208,13 @@ snapshots:
 
   codemirror@6.0.1(@lezer/common@1.2.1):
     dependencies:
-      '@codemirror/autocomplete': 6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.3)(@lezer/common@1.2.1)
+      '@codemirror/autocomplete': 6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.4)(@lezer/common@1.2.1)
       '@codemirror/commands': 6.11.2
       '@codemirror/language': 6.10.1
       '@codemirror/lint': 6.5.0
       '@codemirror/search': 6.5.6
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
     transitivePeerDependencies:
       - '@lezer/common'
 
@@ -30357,7 +30363,7 @@ snapshots:
       openai: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
       pusher-js: 8.4.0-rc2
       resolve-package-path: 4.0.3
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
@@ -31145,7 +31151,7 @@ snapshots:
       docker-modem: 5.0.6
       protobufjs: 7.6.6
       tar-fs: 3.1.1
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -31310,7 +31316,7 @@ snapshots:
 
   electron-to-chromium@1.5.492: {}
 
-  electron-to-chromium@1.5.513: {}
+  electron-to-chromium@1.5.514: {}
 
   emittery@0.10.2: {}
 
@@ -32117,7 +32123,7 @@ snapshots:
 
   eventid@2.0.1:
     dependencies:
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   events-universal@1.0.1:
     dependencies:
@@ -33232,7 +33238,7 @@ snapshots:
       proto3-json-serializer: 2.0.2
       protobufjs: 7.6.6
       retry-request: 7.0.2(encoding@0.1.13)
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -35349,7 +35355,7 @@ snapshots:
 
   kuler@2.0.0: {}
 
-  langchain@0.3.37(9fe600b7c84445de712844340e16f29e):
+  langchain@0.3.37(06888c0c39235645fb4dc206017c6d9f):
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/openai': 1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -35360,7 +35366,7 @@ snapshots:
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       openapi-types: 12.1.3
       p-retry: 4.6.2
-      uuid: 14.0.0
+      uuid: 14.0.1
       yaml: 2.9.1
       zod: 4.6.7
     optionalDependencies:
@@ -35377,7 +35383,7 @@ snapshots:
       axios: 1.20.0(debug@4.4.3)
       cheerio: 1.0.0-rc.12
       handlebars: 4.7.10
-      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+      typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - '@opentelemetry/exporter-trace-otlp-proto'
@@ -35391,7 +35397,7 @@ snapshots:
       '@langchain/langgraph': 1.2.0(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(react-dom@18.2.0(react@18.3.1))(react@18.3.1)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@langchain/langgraph-checkpoint': 1.0.0(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -35587,7 +35593,7 @@ snapshots:
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
       notion-md-crawler: 1.0.0(encoding@0.1.13)
       openai: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
-      papaparse: 5.4.1
+      papaparse: 5.7.1
       pathe: 1.1.2
       pdf2json: 3.0.5
       pg: 8.11.5
@@ -36028,7 +36034,7 @@ snapshots:
       pg: 8.11.3
       redis: 4.6.13
       sqlite3: 5.1.7
-      uuid: 14.0.0
+      uuid: 14.0.1
       zod: 4.6.7
     transitivePeerDependencies:
       - debug
@@ -36476,7 +36482,7 @@ snapshots:
       express: 4.21.2
       multer: 2.5.0
       path: 0.12.7
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - supports-color
 
@@ -36486,7 +36492,7 @@ snapshots:
       '@types/express': 5.0.1
       multer: 2.5.0
       urlencode: 2.0.0
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -36518,7 +36524,7 @@ snapshots:
 
   mute-stream@2.0.0: {}
 
-  mysql2@3.24.6(@types/node@18.19.23):
+  mysql2@3.25.0(@types/node@18.19.23):
     dependencies:
       '@types/node': 18.19.23
       aws-ssl-profiles: 1.1.2
@@ -36526,18 +36532,13 @@ snapshots:
       iconv-lite: 0.7.3
       long: 5.3.2
       lru.min: 1.1.5
-      named-placeholders: 1.1.6
-      sql-escaper: 1.5.2
+      sql-escaper: 1.10.5
 
   mz@2.7.0:
     dependencies:
       any-promise: 1.3.0
       object-assign: 4.1.1
       thenify-all: 1.6.0
-
-  named-placeholders@1.1.6:
-    dependencies:
-      lru.min: 1.1.5
 
   nan@2.22.2:
     optional: true
@@ -37097,7 +37098,7 @@ snapshots:
 
   pako@1.0.11: {}
 
-  papaparse@5.4.1: {}
+  papaparse@5.7.1: {}
 
   param-case@3.0.4:
     dependencies:
@@ -39569,7 +39570,7 @@ snapshots:
   sockjs@0.3.24:
     dependencies:
       faye-websocket: 0.11.4
-      uuid: 14.0.0
+      uuid: 14.0.1
       websocket-driver: 0.8.3
 
   socks-proxy-agent@6.2.1:
@@ -39718,7 +39719,7 @@ snapshots:
 
   sprintf-js@1.1.3: {}
 
-  sql-escaper@1.5.2: {}
+  sql-escaper@1.10.5: {}
 
   sql-highlight@6.1.0: {}
 
@@ -40087,7 +40088,7 @@ snapshots:
       body-parser: 2.4.0
       cors: 2.8.5
       express: 4.21.2
-      uuid: 14.0.0
+      uuid: 14.0.1
       ws: 8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       yargs: 17.7.2
       zod: 4.6.7
@@ -40243,7 +40244,7 @@ snapshots:
       https-proxy-agent: 5.0.1
       node-fetch: 2.7.0(encoding@0.1.13)
       stream-events: 1.0.5
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -40704,7 +40705,7 @@ snapshots:
     dependencies:
       is-typedarray: 1.0.0
 
-  typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)):
+  typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.3.1
@@ -40719,12 +40720,12 @@ snapshots:
       sha.js: 2.4.12
       sql-highlight: 6.1.0
       tslib: 2.9.1
-      uuid: 14.0.0
+      uuid: 14.0.1
       yargs: 17.7.3
     optionalDependencies:
       ioredis: 5.3.2
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
-      mysql2: 3.24.6(@types/node@18.19.23)
+      mysql2: 3.25.0(@types/node@18.19.23)
       pg: 8.11.3
       redis: 4.6.13
       sqlite3: 5.1.7
@@ -40733,7 +40734,7 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.4.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.24.6(@types/node@18.19.23))(pg@8.11.3)(redis@4.7.0)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)):
+  typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.4.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.7.0)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.3.1
@@ -40748,12 +40749,12 @@ snapshots:
       sha.js: 2.4.12
       sql-highlight: 6.1.0
       tslib: 2.9.1
-      uuid: 14.0.0
+      uuid: 14.0.1
       yargs: 17.7.3
     optionalDependencies:
       ioredis: 5.4.2
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
-      mysql2: 3.24.6(@types/node@18.19.23)
+      mysql2: 3.25.0(@types/node@18.19.23)
       pg: 8.11.3
       redis: 4.7.0
       sqlite3: 5.1.7
@@ -41001,7 +41002,7 @@ snapshots:
 
   utils-merge@1.0.1: {}
 
-  uuid@14.0.0: {}
+  uuid@14.0.1: {}
 
   uuid@3.4.0: {}
 
@@ -41254,7 +41255,7 @@ snapshots:
       nice-grpc: 2.1.14
       nice-grpc-client-middleware-retry: 3.1.13
       nice-grpc-common: 2.0.2
-      uuid: 14.0.0
+      uuid: 14.0.1
     transitivePeerDependencies:
       - encoding
 
@@ -41268,7 +41269,7 @@ snapshots:
       nice-grpc: 2.1.14
       nice-grpc-client-middleware-retry: 3.1.13
       nice-grpc-common: 2.0.2
-      uuid: 14.0.0
+      uuid: 14.0.1
 
   web-namespaces@2.0.1: {}
 
