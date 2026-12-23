@@ -8,7 +8,7 @@
 # resolves to the default (bookworm) node:24 image breaks the build (apk: not found).
 
 # ---------- build ----------
-FROM node@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
+FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
 
 RUN apk add --no-cache libc6-compat python3 make g++ build-base cairo-dev pango-dev git && \
     npm install -g pnpm@10.26.0
@@ -29,7 +29,7 @@ RUN pnpm install --frozen-lockfile && \
     rm -rf /app/src /app/test
 
 # ---------- runtime ----------
-FROM node@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 
 # chromium for the Puppeteer/Playwright document loaders; cairo/pango for canvas
 RUN apk add --no-cache libc6-compat chromium curl cairo pango
