@@ -11,7 +11,7 @@
 # is what the 2026-12-23 digest bump did.
 
 # ---------- build ----------
-FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 
 RUN apk add --no-cache libc6-compat python3 make g++ build-base cairo-dev pango-dev git && \
     npm install -g pnpm@10.26.0
@@ -32,7 +32,7 @@ RUN pnpm install --frozen-lockfile && \
     rm -rf /app/src /app/test
 
 # ---------- runtime ----------
-FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 
 # chromium for the Puppeteer/Playwright document loaders; cairo/pango for canvas
 RUN apk add --no-cache libc6-compat chromium curl cairo pango
