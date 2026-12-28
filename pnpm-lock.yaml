@@ -271,7 +271,7 @@ importers:
         version: 12.31.0
       '@brave/brave-search-mcp-server':
         specifier: 2.0.80
-        version: 2.0.80(@cfworker/json-schema@4.1.9)
+        version: 2.0.80(@cfworker/json-schema@4.2.0)
       '@datastax/astra-db-ts':
         specifier: 1.5.0
         version: 1.5.0
@@ -327,8 +327,8 @@ importers:
         specifier: 1.0.3
         version: 1.0.3(@babel/core@7.29.19)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(encoding@0.1.13)
       '@langchain/classic':
-        specifier: 1.0.67
-        version: 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
+        specifier: 1.0.68
+        version: 1.0.68(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/cloudflare':
         specifier: 1.0.1
         version: 1.0.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
@@ -337,7 +337,7 @@ importers:
         version: 1.0.2(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
       '@langchain/community':
         specifier: 1.1.29
-        version: 1.1.29(a375803f61a2ee102a81cd59931b3c55)
+        version: 1.1.29(55ba9f24f05c02ff941156a0583de755)
       '@langchain/core':
         specifier: 1.5.4
         version: 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -363,8 +363,8 @@ importers:
         specifier: 1.0.8
         version: 1.0.8(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       '@langchain/mongodb':
-        specifier: 1.3.1
-        version: 1.3.1(@aws-sdk/credential-providers@3.1002.0)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(gcp-metadata@7.0.1)(socks@2.8.11)
+        specifier: 1.3.2
+        version: 1.3.2(@aws-sdk/credential-providers@3.1002.0)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(gcp-metadata@7.0.1)(socks@2.8.11)
       '@langchain/ollama':
         specifier: 1.2.2
         version: 1.2.2(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
@@ -394,7 +394,7 @@ importers:
         version: 1.3.1(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@mem0/community':
         specifier: ^0.0.1
-        version: 0.0.1(d144eaff747c85ee2cd2d1de4a96e056)
+        version: 0.0.1(50a4143a6af8aae291bc666be6524ae4)
       '@mendable/firecrawl-js':
         specifier: ^1.18.2
         version: 1.25.1
@@ -403,16 +403,16 @@ importers:
         version: 1.14.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       '@modelcontextprotocol/sdk':
         specifier: '>=1.25.2'
-        version: 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+        version: 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       '@modelcontextprotocol/server-postgres':
         specifier: ^0.6.2
-        version: 0.6.2(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+        version: 0.6.2(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       '@modelcontextprotocol/server-sequential-thinking':
         specifier: 2025.12.18
-        version: 2025.12.18(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+        version: 2025.12.18(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       '@modelcontextprotocol/server-slack':
         specifier: ^2025.1.17
-        version: 2025.1.17(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+        version: 2025.1.17(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       '@notionhq/client':
         specifier: ^2.2.8
         version: 2.2.14(encoding@0.1.13)
@@ -639,8 +639,8 @@ importers:
         specifier: 6.19.0
         version: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
       papaparse:
-        specifier: ^5.7.1
-        version: 5.7.1
+        specifier: ^5.7.2
+        version: 5.7.2
       pdf-parse:
         specifier: ^1.1.4
         version: 1.1.4
@@ -669,11 +669,11 @@ importers:
         specifier: ^1.6.5
         version: 1.6.5
       srt-parser-2:
-        specifier: ^1.2.3
-        version: 1.2.3
+        specifier: ^1.2.5
+        version: 1.2.5
       supergateway:
         specifier: 3.0.1
-        version: 3.0.1(@cfworker/json-schema@4.1.9)(bufferutil@4.0.8)(utf-8-validate@6.0.4)
+        version: 3.0.1(@cfworker/json-schema@4.2.0)(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       typeorm:
         specifier: ^0.3.31
         version: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
@@ -724,8 +724,8 @@ importers:
         specifier: ^3.0.2
         version: 3.0.6
       '@types/papaparse':
-        specifier: ^5.3.15
-        version: 5.3.15
+        specifier: ^5.5.3
+        version: 5.5.3
       '@types/pg':
         specifier: ^8.10.2
         version: 8.11.2
@@ -776,7 +776,7 @@ importers:
         version: 4.3.3
       '@modelcontextprotocol/sdk':
         specifier: '>=1.25.2'
-        version: 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+        version: 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       '@oclif/core':
         specifier: 4.0.7
         version: 4.0.7
@@ -1110,25 +1110,25 @@ importers:
         version: 3.31.0(react@18.3.1)
       '@tiptap/core':
         specifier: ^3.31.3
-        version: 3.35.2(@tiptap/pm@3.31.3)
+        version: 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/extension-code-block-lowlight':
         specifier: ^3.31.3
-        version: 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(highlight.js@11.11.1)(lowlight@3.3.0)
+        version: 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(highlight.js@11.11.1)(lowlight@3.3.0)
       '@tiptap/extension-mention':
-        specifier: ^3.35.2
-        version: 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+        specifier: ^3.35.3
+        version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
       '@tiptap/extension-placeholder':
         specifier: ^3.31.3
-        version: 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+        version: 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
       '@tiptap/markdown':
         specifier: ^3.31.3
-        version: 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+        version: 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
       '@tiptap/pm':
         specifier: ^3.31.3
         version: 3.31.3
       '@tiptap/react':
         specifier: ^3.31.3
-        version: 3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@types/react-dom@18.2.21)(react-dom@18.2.0(react@18.3.1))(react@18.3.1)
+        version: 3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@types/react-dom@18.2.21)(react-dom@18.2.0(react@18.3.1))(react@18.3.1)
       '@tiptap/starter-kit':
         specifier: ^3.31.3
         version: 3.31.3
@@ -1148,8 +1148,8 @@ importers:
         specifier: ^1.1.1
         version: 1.2.1
       dompurify:
-        specifier: ^3.5.1
-        version: 3.5.1
+        specifier: ^3.5.2
+        version: 3.5.2
       dotenv:
         specifier: ^16.0.0
         version: 16.4.5
@@ -3492,8 +3492,8 @@ packages:
   '@bull-board/ui@6.11.0':
     resolution: {integrity: sha512-NB2mYr8l850BOLzytUyeYl8T3M9ZgPDDfT9WTOCVCDPr77kFF7iEM5jSE9AZg86bmZyWAgO/ogOUJaPSCNHY7g==}
 
-  '@cfworker/json-schema@4.1.9':
-    resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
+  '@cfworker/json-schema@4.2.0':
+    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
 
   '@changesets/apply-release-plan@8.2.0':
     resolution: {integrity: sha512-ZtItaDXkswepcTn4U8smOs66iRvsIzqhTLAe3YmMA7rgmqr2DYsIFk83PZP8mbjGRtDQS8FQLskYwle17VLA7A==}
@@ -3620,8 +3620,8 @@ packages:
   '@codemirror/view@6.44.3':
     resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
 
-  '@codemirror/view@6.44.4':
-    resolution: {integrity: sha512-maYm2JmzsFS2M48pVUJrWpUFb3DSt8NrmQXOhkov0poun+2ZWfVMm+46DhBmafTW1vK52pxXD7CMBZfhNMr8lA==}
+  '@codemirror/view@6.44.5':
+    resolution: {integrity: sha512-mFVeR1A4126S6l/N6kaCLENrbXu3JhLRC1ClR62l1vG8YtS8ACL5YM3WGvIM7SBezmFcrNvBVB+rnThHNM5iJQ==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -5154,8 +5154,8 @@ packages:
     peerDependencies:
       '@langchain/core': 1.5.4
 
-  '@langchain/classic@1.0.67':
-    resolution: {integrity: sha512-VnRnjCNjx5QirDjBHUMNr5tGbTMQeMXdqg7whHSsrzWGaQgYWz0XWByescXPHG96rIxuj01xanOU3I6kPkA94A==}
+  '@langchain/classic@1.0.68':
+    resolution: {integrity: sha512-ICCNPri+4HqeflHvKPzjmvV7wSTLFUF9qnDhvpYahOLON871UAXxn7Bb/lt6BCq4lmfAmc8RbImjel4nseQvXg==}
     engines: {node: '>=20'}
     peerDependencies:
       '@langchain/core': 1.5.4
@@ -6020,8 +6020,8 @@ packages:
     peerDependencies:
       '@langchain/core': 1.5.4
 
-  '@langchain/mongodb@1.3.1':
-    resolution: {integrity: sha512-I6CbPCtRCNdSEayOxuXU6GvfBY7dOtyrlMVJdSTcVmgVl4G2SeoLvHAngj/U4VyjLmT/RNOjH2yzGMDFaOdoqg==}
+  '@langchain/mongodb@1.3.2':
+    resolution: {integrity: sha512-yJ0i02Asg//+eSil4s7K8r1mhTh16mh6D+KE9+Ln/QckjWv9cwuh+09E4IuJB6SHMYLAxi1vwwzSTbCv8qEBlg==}
     engines: {node: '>=20'}
     peerDependencies:
       '@langchain/core': 1.5.4
@@ -8006,10 +8006,10 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@tiptap/core@3.35.2':
-    resolution: {integrity: sha512-6Fndv0Pz1pEMneVUzwtf+RpwrU+6YzjR9Ic7JOdSJzHsI+Q6LJwT7Q/hTvkmYdYQLr9FnG4F4VSUO7Gznqalqw==}
+  '@tiptap/core@3.35.3':
+    resolution: {integrity: sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ==}
     peerDependencies:
-      '@tiptap/pm': 3.35.2
+      '@tiptap/pm': 3.35.3
 
   '@tiptap/extension-blockquote@3.31.3':
     resolution: {integrity: sha512-fyY2XMbyDDDfOTQ1Qdrnqa1qwC9DWE4n7AfE0EKQI0G8MfLV8RaDlLDcOZDJ9JbMPY7/Gx7EjyK4NKxSW9n2hQ==}
@@ -8118,12 +8118,12 @@ packages:
       '@tiptap/core': ^3.31.3
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-mention@3.35.2':
-    resolution: {integrity: sha512-f4eEaz+LqVJQ9MpYuPJK6DOoOAH8oAYZrCT2Kr5tWiSASbo4qFQ8l6MYUujRiRYomtimbxzSduD/vSeIWgdG/A==}
+  '@tiptap/extension-mention@3.35.3':
+    resolution: {integrity: sha512-LGlxEzQui58D9DQA1EndVhmVSAm4WwcPKThbISNyOvGqALxEJ7pIxF1DZRA5d3j7jjNsCt38Q3hP+sovABn+jg==}
     peerDependencies:
       '@tiptap/core': ^3.31.3
-      '@tiptap/pm': 3.35.2
-      '@tiptap/suggestion': 3.35.2
+      '@tiptap/pm': 3.35.3
+      '@tiptap/suggestion': 3.35.3
 
   '@tiptap/extension-ordered-list@3.31.3':
     resolution: {integrity: sha512-mp3g11NgA/PYu8rj7J7Ez3l4qBy6WfTSmHIG4PZvEGG5w2oUAIkgb9DU7nPPzjmeme27oazFYZw+AtZA0+u4tw==}
@@ -8562,8 +8562,8 @@ packages:
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
-  '@types/node@24.19.4':
-    resolution: {integrity: sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==}
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
@@ -8571,8 +8571,8 @@ packages:
   '@types/object-hash@3.0.6':
     resolution: {integrity: sha512-fOBV8C1FIu2ELinoILQ+ApxcUKz4ngq+IWUYrxSGjXzzjUALijilampwkMgEtJ+h2njAW3pi853QpzNVCHB73w==}
 
-  '@types/papaparse@5.3.15':
-    resolution: {integrity: sha512-JHe6vF6x/8Z85nCX4yFdDslN11d+1pr12E526X8WAfhadOeaOTx5AuIkvDKIBopfvlzpzkdMx4YyvSKCM9oqtw==}
+  '@types/papaparse@5.5.3':
+    resolution: {integrity: sha512-sIPjMQNgLRk4ZaZHRDv89N9h3017DEVqSLqwjbkvh5Jdv+hgotdaT2U/wRSDbNCqWKOFm8pPWYPBJe3UaxV2mQ==}
 
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
@@ -8874,6 +8874,9 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
+  '@ungap/structured-clone@1.4.1':
+    resolution: {integrity: sha512-Xbfi8Fb8nlnv2fxnjYiTB2lBaeXxMK6v7n+mQsSAZ6F1I8GA8Bv5j01/rjIPswXU2tRL34ZdWBqMYDpGxPpNcA==}
+
   '@upstash/redis@1.22.1':
     resolution: {integrity: sha512-7ec2eCMkVxZzuHNb+hPKonX4b/Pu0BdDeSBsEy+jKIqiweXzCs5Dpu9642vJgf57YnEsfwgXnQMVEataarvyeQ==}
 
@@ -9087,6 +9090,9 @@ packages:
   ajv@6.15.0:
     resolution: {integrity: sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==}
 
+  ajv@6.15.1:
+    resolution: {integrity: sha512-mKs4JNcB+u0Oc33E0AWfBgLCy4SCWKhJHBgpwxem9SwAR4x7AOPWdz/3qhAOQdyNMDMgyE6TttQD7uacwzYj3w==}
+
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
@@ -9119,6 +9125,10 @@ packages:
 
   ansi-regex@6.0.1:
     resolution: {integrity: sha512-n5M855fKb2SsfMIiFFoVrABHJC8QtHwVx+mHWP3QcEqBHYienj5dHSgjbxtC0WEZXYt4wcD6zrQElDPhFuZgfA==}
+    engines: {node: '>=12'}
+
+  ansi-regex@6.6.0:
+    resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
     engines: {node: '>=12'}
 
   ansi-styles@4.3.0:
@@ -9199,6 +9209,9 @@ packages:
 
   argparse@3.0.4:
     resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
+
+  argparse@3.0.5:
+    resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
 
   aria-query@5.1.3:
     resolution: {integrity: sha512-R5iJ5lkuHybztUfuOAznmboyjWq8O6sqNqtK7CLOqdydi54VNbORp49mb14KbWgG1QD3JFO9hJdZ+y4KutfdOQ==}
@@ -10968,8 +10981,8 @@ packages:
     resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
     engines: {node: '>=20.19.0'}
 
-  dompurify@3.5.1:
-    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -11052,8 +11065,8 @@ packages:
   electron-to-chromium@1.5.492:
     resolution: {integrity: sha512-4uMs7omhajKiud0GqALLTazS/zyvHLTLmDWVTR+e6BnyJo5bSNrph/JoRWEFJJmY75ct9hCiSGsbFF9fLe5gDw==}
 
-  electron-to-chromium@1.5.514:
-    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
+  electron-to-chromium@1.5.515:
+    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
 
   emittery@0.10.2:
     resolution: {integrity: sha512-aITqOwnLanpHLNXZJENbOgjUBeHocD+xsSJmNrjovKBW5HbSpW3d1pEls7GFQPUWXiwG9+0P4GtHfEqC/4M0Iw==}
@@ -13412,8 +13425,8 @@ packages:
     resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsbn@0.1.1:
@@ -14721,8 +14734,8 @@ packages:
     resolution: {integrity: sha512-PfvofsGQ+MiOQIPkX9fU8ELUWmy5zL74CdQaph/ismKszfFkfwXaw0cGiwbwym2hT9k5+mdyl8O5WQ1MD8EHmA==}
     engines: {node: '>=18'}
 
-  node-releases@2.0.70:
-    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
+  node-releases@2.0.71:
+    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
     engines: {node: '>=18'}
 
   nodemon@3.1.14:
@@ -15072,8 +15085,8 @@ packages:
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
 
-  papaparse@5.7.1:
-    resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
+  papaparse@5.7.2:
+    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
 
   param-case@3.0.4:
     resolution: {integrity: sha512-RXlj7zCYokReqWpOPH9oYivUzLYZ5vAPIfEmCTNViosC78F8F0H9y7T7gG2M39ymgutxF5gcFEsyZQSph9Bp3A==}
@@ -17254,8 +17267,8 @@ packages:
   sqlite3@5.1.7:
     resolution: {integrity: sha512-GGIyOiFaG+TUra3JIfkI/zGP8yZYLPQ0pl1bH+ODjiX57sPhrLU5sQJn1y9bDKZUFYkX1crlrPfSYt0BKKdkog==}
 
-  srt-parser-2@1.2.3:
-    resolution: {integrity: sha512-dANP1AyJTI503H0/kXwRza+7QxDB3BqeFvEKTF4MI9lQcBe8JbRUQTKVIGzGABJCwBovEYavZ2Qsdm/s8XKz8A==}
+  srt-parser-2@1.2.5:
+    resolution: {integrity: sha512-ASZvLMC4vKqR+7q2vpXV/evM2Mg1U+E5ZxH3oLbf56u8574hzF3K3twX6Ymc96KYtF6n1pEU/J+929ee/0hkpA==}
     hasBin: true
 
   ssh2@1.16.0:
@@ -17427,6 +17440,10 @@ packages:
 
   strip-ansi@7.1.0:
     resolution: {integrity: sha512-iq6eVVI64nQQTRYq2KtEg2d2uU7LElhTJwsH4YzIHZshxlgZms/wIc4VoDQTlG/IvVIrBKG06CrZnp0qv7hkcQ==}
+    engines: {node: '>=12'}
+
+  strip-ansi@7.2.0:
+    resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
   strip-bom@3.0.0:
@@ -18275,6 +18292,12 @@ packages:
 
   update-browserslist-db@1.4.0:
     resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
+    hasBin: true
+    peerDependencies:
+      browserslist: ^4.28.7
+
+  update-browserslist-db@1.4.1:
+    resolution: {integrity: sha512-6wmRjs6dnDMdO/Lez70VsBVHFnnKnhH2klppmVds65i3Pf4U93jaxLp789FgG0lJcAdED7bvxPSK5HFDvbMlzQ==}
     hasBin: true
     peerDependencies:
       browserslist: ^4.28.7
@@ -22948,9 +22971,9 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@brave/brave-search-mcp-server@2.0.80(@cfworker/json-schema@4.1.9)':
+  '@brave/brave-search-mcp-server@2.0.80(@cfworker/json-schema@4.2.0)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       commander: 14.0.3
       dotenv: 17.3.1
       express: 4.21.2
@@ -23009,7 +23032,7 @@ snapshots:
     dependencies:
       '@bull-board/api': 6.11.0(@bull-board/ui@6.11.0)
 
-  '@cfworker/json-schema@4.1.9': {}
+  '@cfworker/json-schema@4.2.0': {}
 
   '@changesets/apply-release-plan@8.2.0':
     dependencies:
@@ -23152,18 +23175,18 @@ snapshots:
       '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.7
 
-  '@codemirror/autocomplete@6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.4)(@lezer/common@1.2.1)':
+  '@codemirror/autocomplete@6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.5)(@lezer/common@1.2.1)':
     dependencies:
       '@codemirror/language': 6.10.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.4
+      '@codemirror/view': 6.44.5
       '@lezer/common': 1.2.1
 
   '@codemirror/commands@6.11.2':
     dependencies:
       '@codemirror/language': 6.10.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.4
+      '@codemirror/view': 6.44.5
       '@lezer/common': 1.5.7
 
   '@codemirror/commands@6.3.3':
@@ -23238,7 +23261,7 @@ snapshots:
   '@codemirror/search@6.5.6':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.4
+      '@codemirror/view': 6.44.5
       crelt: 1.0.7
 
   '@codemirror/state@6.4.1': {}
@@ -23251,7 +23274,7 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.10.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.4
+      '@codemirror/view': 6.44.5
       '@lezer/highlight': 1.2.5
 
   '@codemirror/view@6.43.15':
@@ -23268,7 +23291,7 @@ snapshots:
       style-mod: 4.1.5
       w3c-keyname: 2.2.8
 
-  '@codemirror/view@6.44.4':
+  '@codemirror/view@6.44.5':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -23927,7 +23950,7 @@ snapshots:
       lodash.camelcase: 4.3.0
       long: 4.0.0
       protobufjs: 7.6.6
-      yargs: 17.7.2
+      yargs: 17.7.3
 
   '@grpc/proto-loader@0.8.1':
     dependencies:
@@ -24436,7 +24459,7 @@ snapshots:
     dependencies:
       string-width: 5.1.2
       string-width-cjs: string-width@4.2.3
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
       strip-ansi-cjs: strip-ansi@6.0.1
       wrap-ansi: 8.1.0
       wrap-ansi-cjs: wrap-ansi@7.0.0
@@ -24524,14 +24547,14 @@ snapshots:
       '@jest/test-result': 29.7.0
       '@jest/transform': 29.7.0
       '@jest/types': 29.6.3
-      '@types/node': 18.19.23
+      '@types/node': 26.6.12
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 3.9.0
       exit: 0.1.2
       graceful-fs: 4.2.11
       jest-changed-files: 29.7.0
-      jest-config: 29.7.0(@types/node@18.19.23)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
+      jest-config: 29.7.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       jest-haste-map: 29.7.0
       jest-message-util: 29.7.0
       jest-regex-util: 29.6.3
@@ -24559,14 +24582,14 @@ snapshots:
       '@jest/test-result': 29.7.0
       '@jest/transform': 29.7.0
       '@jest/types': 29.6.3
-      '@types/node': 18.19.23
+      '@types/node': 26.6.12
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 3.9.0
       exit: 0.1.2
       graceful-fs: 4.2.11
       jest-changed-files: 29.7.0
-      jest-config: 29.7.0(@types/node@18.19.23)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@26.6.12)(typescript@5.5.2))
+      jest-config: 29.7.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@26.6.12)(typescript@5.5.2))
       jest-haste-map: 29.7.0
       jest-message-util: 29.7.0
       jest-regex-util: 29.6.3
@@ -24823,7 +24846,7 @@ snapshots:
       '@jest/schemas': 29.6.3
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 18.19.23
+      '@types/node': 26.6.12
       '@types/yargs': 17.0.32
       chalk: 4.1.2
 
@@ -25087,13 +25110,13 @@ snapshots:
       - encoding
       - supports-color
 
-  '@langchain/classic@1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
+  '@langchain/classic@1.0.68(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/openai': 1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/textsplitters': 1.0.2(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))
       handlebars: 4.7.10
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       jsonpointer: 5.0.1
       openapi-types: 12.1.3
       yaml: 2.9.1
@@ -25122,7 +25145,7 @@ snapshots:
     transitivePeerDependencies:
       - aws-crt
 
-  '@langchain/community@0.3.49(dd79bdaec01fb3a13605c1ccf1e5694f)':
+  '@langchain/community@0.3.49(3323b2912b5f77ce1c67d045d6ab78e8)':
     dependencies:
       '@browserbasehq/stagehand': 1.9.0(@playwright/test@1.65.1)(@types/node@18.19.23)(bufferutil@4.0.8)(deepmerge@4.3.1)(dotenv@16.4.5)(encoding@0.1.13)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(utf-8-validate@6.0.4)(zod@4.6.7)
       '@ibm-cloud/watsonx-ai': 1.7.18
@@ -25198,7 +25221,7 @@ snapshots:
       pyodide: 0.25.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       redis: 4.6.13
       replicate: 0.31.1
-      srt-parser-2: 1.2.3
+      srt-parser-2: 1.2.5
       typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       weaviate-client: 3.12.0(encoding@0.1.13)
       ws: 8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
@@ -25223,11 +25246,11 @@ snapshots:
       - handlebars
       - peggy
 
-  '@langchain/community@1.1.29(a375803f61a2ee102a81cd59931b3c55)':
+  '@langchain/community@1.1.29(55ba9f24f05c02ff941156a0583de755)':
     dependencies:
       '@browserbasehq/stagehand': 1.9.0(@playwright/test@1.65.1)(@types/node@18.19.23)(bufferutil@4.0.8)(deepmerge@4.3.1)(dotenv@16.4.5)(encoding@0.1.13)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(utf-8-validate@6.0.4)(zod@4.6.7)
       '@ibm-cloud/watsonx-ai': 1.7.18
-      '@langchain/classic': 1.0.67(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
+      '@langchain/classic': 1.0.68(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(cheerio@1.0.0-rc.12)(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(typeorm@0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       '@langchain/openai': 1.2.5(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       binary-extensions: 2.3.0
@@ -25295,7 +25318,7 @@ snapshots:
       pyodide: 0.25.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
       redis: 4.6.13
       replicate: 0.31.1
-      srt-parser-2: 1.2.3
+      srt-parser-2: 1.2.5
       typeorm: 0.3.31(babel-plugin-macros@3.1.0)(ioredis@5.3.2)(mongodb@7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11))(mysql2@3.25.0(@types/node@18.19.23))(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2))
       weaviate-client: 3.12.0(encoding@0.1.13)
       ws: 8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)
@@ -25307,7 +25330,7 @@ snapshots:
 
   '@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
-      '@cfworker/json-schema': 4.1.9
+      '@cfworker/json-schema': 4.2.0
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@1.30.1(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -25323,7 +25346,7 @@ snapshots:
 
   '@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))':
     dependencies:
-      '@cfworker/json-schema': 4.1.9
+      '@cfworker/json-schema': 4.2.0
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
       langsmith: 0.6.3(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -25434,7 +25457,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@langchain/mongodb@1.3.1(@aws-sdk/credential-providers@3.1002.0)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(gcp-metadata@7.0.1)(socks@2.8.11)':
+  '@langchain/mongodb@1.3.2(@aws-sdk/credential-providers@3.1002.0)(@langchain/core@1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4)))(gcp-metadata@7.0.1)(socks@2.8.11)':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
@@ -25607,9 +25630,9 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@mem0/community@0.0.1(d144eaff747c85ee2cd2d1de4a96e056)':
+  '@mem0/community@0.0.1(50a4143a6af8aae291bc666be6524ae4)':
     dependencies:
-      '@langchain/community': 0.3.49(dd79bdaec01fb3a13605c1ccf1e5694f)
+      '@langchain/community': 0.3.49(3323b2912b5f77ce1c67d045d6ab78e8)
       '@langchain/core': 1.5.4(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.219.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.8.0(@opentelemetry/api@1.9.0))(openai@6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7))(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
       axios: 1.20.0(debug@4.4.3)
       mem0ai: 2.1.16(@anthropic-ai/sdk@0.73.0(zod@4.6.7))(@google/genai@0.7.0(bufferutil@4.0.8)(encoding@0.1.13)(utf-8-validate@6.0.4))(@mistralai/mistralai@1.14.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@qdrant/js-client-rest@1.18.0(typescript@5.5.2))(@supabase/supabase-js@2.39.8(bufferutil@4.0.8)(utf-8-validate@6.0.4))(@types/jest@29.5.14)(@types/pg@8.11.2)(@types/sqlite3@3.1.11)(groq-sdk@1.1.2)(neo4j-driver@5.27.0)(ollama@0.5.11)(pg@8.11.3)(redis@4.6.13)(sqlite3@5.1.7)(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))
@@ -25802,7 +25825,7 @@ snapshots:
 
   '@mixmark-io/domino@2.2.0': {}
 
-  '@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)':
+  '@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 2.1.13(hono@4.13.27)
       ajv: 8.20.0
@@ -25822,13 +25845,13 @@ snapshots:
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
-      '@cfworker/json-schema': 4.1.9
+      '@cfworker/json-schema': 4.2.0
     transitivePeerDependencies:
       - supports-color
 
-  '@modelcontextprotocol/server-postgres@0.6.2(@cfworker/json-schema@4.1.9)(zod@4.6.7)':
+  '@modelcontextprotocol/server-postgres@0.6.2(@cfworker/json-schema@4.2.0)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       pg: 8.13.3
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -25836,9 +25859,9 @@ snapshots:
       - supports-color
       - zod
 
-  '@modelcontextprotocol/server-sequential-thinking@2025.12.18(@cfworker/json-schema@4.1.9)(zod@4.6.7)':
+  '@modelcontextprotocol/server-sequential-thinking@2025.12.18(@cfworker/json-schema@4.2.0)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       chalk: 5.6.2
       yargs: 17.7.2
     transitivePeerDependencies:
@@ -25846,9 +25869,9 @@ snapshots:
       - supports-color
       - zod
 
-  '@modelcontextprotocol/server-slack@2025.1.17(@cfworker/json-schema@4.1.9)(zod@4.6.7)':
+  '@modelcontextprotocol/server-slack@2025.1.17(@cfworker/json-schema@4.2.0)(zod@4.6.7)':
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
@@ -27761,140 +27784,140 @@ snapshots:
       '@babel/runtime': 7.26.10
       '@testing-library/dom': 9.3.4
 
-  '@tiptap/core@3.35.2(@tiptap/pm@3.31.3)':
+  '@tiptap/core@3.35.3(@tiptap/pm@3.31.3)':
     dependencies:
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-blockquote@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-blockquote@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-bold@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-bold@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-bubble-menu@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-bubble-menu@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
       '@floating-ui/dom': 1.6.3
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
     optional: true
 
-  '@tiptap/extension-bullet-list@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-bullet-list@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-code-block-lowlight@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(highlight.js@11.11.1)(lowlight@3.3.0)':
+  '@tiptap/extension-code-block-lowlight@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(highlight.js@11.11.1)(lowlight@3.3.0)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
-      '@tiptap/extension-code-block': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
+      '@tiptap/extension-code-block': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
       highlight.js: 11.11.1
       lowlight: 3.3.0
 
-  '@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-code-block@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-code@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-code@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-document@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-document@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-dropcursor@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-dropcursor@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-floating-menu@3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-floating-menu@3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
       '@floating-ui/dom': 1.6.3
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
     optional: true
 
-  '@tiptap/extension-gapcursor@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-gapcursor@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-hard-break@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-hard-break@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-heading@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-heading@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-horizontal-rule@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-horizontal-rule@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-italic@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-italic@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-link@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-link@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
       linkifyjs: 4.3.3
 
-  '@tiptap/extension-list-item@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-list-item@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-list-keymap@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-list-keymap@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/extension-mention@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-mention@3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
-      '@tiptap/suggestion': 3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/suggestion': 3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-ordered-list@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-ordered-list@3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-paragraph@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-paragraph@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-placeholder@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-placeholder@3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-strike@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-strike@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-text@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-text@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extension-underline@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))':
+  '@tiptap/extension-underline@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
 
-  '@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/markdown@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/markdown@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
       marked: 17.0.4
 
@@ -27914,9 +27937,9 @@ snapshots:
       prosemirror-transform: 1.12.1
       prosemirror-view: 1.42.5
 
-  '@tiptap/react@3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@types/react-dom@18.2.21)(react-dom@18.2.0(react@18.3.1))(react@18.3.1)':
+  '@tiptap/react@3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)(@types/react-dom@18.2.21)(react-dom@18.2.0(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
       '@types/react-dom': 18.2.21
       '@types/use-sync-external-store': 0.0.6
@@ -27925,42 +27948,42 @@ snapshots:
       react-dom: 18.2.0(react@18.3.1)
       use-sync-external-store: 1.6.0(react@18.3.1)
     optionalDependencies:
-      '@tiptap/extension-bubble-menu': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-floating-menu': 3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-bubble-menu': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-floating-menu': 3.31.3(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
     transitivePeerDependencies:
       - '@floating-ui/dom'
 
   '@tiptap/starter-kit@3.31.3':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
-      '@tiptap/extension-blockquote': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-bold': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-bullet-list': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-code': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-code-block': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-document': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-dropcursor': 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-gapcursor': 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-hard-break': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-heading': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-horizontal-rule': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-italic': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-link': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
-      '@tiptap/extension-list-item': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-list-keymap': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-ordered-list': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
-      '@tiptap/extension-paragraph': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-strike': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-text': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extension-underline': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))
-      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
+      '@tiptap/extension-blockquote': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-bold': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-bullet-list': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-code': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-code-block': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-document': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-dropcursor': 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-gapcursor': 3.31.3(@tiptap/extensions@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-hard-break': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-heading': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-horizontal-rule': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-italic': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-link': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
+      '@tiptap/extension-list-item': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-list-keymap': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-ordered-list': 3.31.3(@tiptap/extension-list@3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3))
+      '@tiptap/extension-paragraph': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-strike': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-text': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extension-underline': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))
+      '@tiptap/extensions': 3.31.3(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
-  '@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.2(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
+  '@tiptap/suggestion@3.35.0(@floating-ui/dom@1.6.3)(@tiptap/core@3.35.3(@tiptap/pm@3.31.3))(@tiptap/pm@3.31.3)':
     dependencies:
       '@floating-ui/dom': 1.6.3
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.31.3)
+      '@tiptap/core': 3.35.3(@tiptap/pm@3.31.3)
       '@tiptap/pm': 3.31.3
 
   '@tokenizer/inflate@0.4.1':
@@ -28200,7 +28223,7 @@ snapshots:
 
   '@types/dompurify@3.2.0':
     dependencies:
-      dompurify: 3.5.1
+      dompurify: 3.5.2
 
   '@types/eslint@8.56.5':
     dependencies:
@@ -28390,7 +28413,7 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@24.19.4':
+  '@types/node@24.19.5':
     dependencies:
       undici-types: 7.24.6
 
@@ -28400,7 +28423,7 @@ snapshots:
 
   '@types/object-hash@3.0.6': {}
 
-  '@types/papaparse@5.3.15':
+  '@types/papaparse@5.5.3':
     dependencies:
       '@types/node': 18.19.23
 
@@ -28447,7 +28470,7 @@ snapshots:
   '@types/request@2.48.12':
     dependencies:
       '@types/caseless': 0.12.5
-      '@types/node': 26.6.12
+      '@types/node': 18.19.23
       '@types/tough-cookie': 4.0.5
       form-data: 4.0.6
 
@@ -28835,6 +28858,8 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
+  '@ungap/structured-clone@1.4.1': {}
+
   '@upstash/redis@1.22.1(encoding@0.1.13)':
     dependencies:
       isomorphic-fetch: 3.0.0(encoding@0.1.13)
@@ -29093,6 +29118,13 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
+  ajv@6.15.1:
+    dependencies:
+      fast-deep-equal: 3.1.3
+      fast-json-stable-stringify: 2.1.0
+      json-schema-traverse: 0.4.1
+      uri-js: 4.4.1
+
   ajv@8.20.0:
     dependencies:
       fast-deep-equal: 3.1.3
@@ -29122,6 +29154,8 @@ snapshots:
 
   ansi-regex@6.0.1: {}
 
+  ansi-regex@6.6.0: {}
+
   ansi-styles@4.3.0:
     dependencies:
       color-convert: 2.0.1
@@ -29150,7 +29184,7 @@ snapshots:
       '@swc/helpers': 0.5.23
       '@types/command-line-args': 5.2.3
       '@types/command-line-usage': 5.0.4
-      '@types/node': 24.19.4
+      '@types/node': 24.19.5
       command-line-args: 6.0.2
       command-line-usage: 7.0.4
       flatbuffers: 25.9.23
@@ -29204,6 +29238,8 @@ snapshots:
   argparse@2.0.1: {}
 
   argparse@3.0.4: {}
+
+  argparse@3.0.5: {}
 
   aria-query@5.1.3:
     dependencies:
@@ -29786,9 +29822,9 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.514
-      node-releases: 2.0.70
-      update-browserslist-db: 1.4.0(browserslist@4.30.0)
+      electron-to-chromium: 1.5.515
+      node-releases: 2.0.71
+      update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   bs-logger@0.2.6:
     dependencies:
@@ -30196,7 +30232,7 @@ snapshots:
       tar: 8.0.2
       url-join: 4.0.1
       which: 2.0.2
-      yargs: 17.7.2
+      yargs: 17.7.3
     transitivePeerDependencies:
       - supports-color
 
@@ -30204,13 +30240,13 @@ snapshots:
 
   codemirror@6.0.1(@lezer/common@1.2.1):
     dependencies:
-      '@codemirror/autocomplete': 6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.4)(@lezer/common@1.2.1)
+      '@codemirror/autocomplete': 6.14.0(@codemirror/language@6.10.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.5)(@lezer/common@1.2.1)
       '@codemirror/commands': 6.11.2
       '@codemirror/language': 6.10.1
       '@codemirror/lint': 6.5.0
       '@codemirror/search': 6.5.6
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.4
+      '@codemirror/view': 6.44.5
     transitivePeerDependencies:
       - '@lezer/common'
 
@@ -31217,7 +31253,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  dompurify@3.5.1:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -31312,7 +31348,7 @@ snapshots:
 
   electron-to-chromium@1.5.492: {}
 
-  electron-to-chromium@1.5.514: {}
+  electron-to-chromium@1.5.515: {}
 
   emittery@0.10.2: {}
 
@@ -32023,8 +32059,8 @@ snapshots:
       '@humanwhocodes/config-array': 0.13.0
       '@humanwhocodes/module-importer': 1.0.1
       '@nodelib/fs.walk': 1.2.8
-      '@ungap/structured-clone': 1.4.0
-      ajv: 6.15.0
+      '@ungap/structured-clone': 1.4.1
+      ajv: 6.15.1
       chalk: 4.1.2
       cross-spawn: 7.1.1
       debug: 4.4.3(supports-color@8.1.1)
@@ -32668,7 +32704,7 @@ snapshots:
       cors: 2.8.6
       cross-env: 7.0.3
       device-detector-js: 3.0.3
-      dompurify: 3.5.1
+      dompurify: 3.5.2
       dotenv: 16.4.5
       express: 4.21.2
       form-data: 4.0.6
@@ -34417,7 +34453,7 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-config@29.7.0(@types/node@18.19.23)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@26.6.12)(typescript@5.5.2)):
+  jest-config@29.7.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)):
     dependencies:
       '@babel/core': 7.29.19
       '@jest/test-sequencer': 29.7.0
@@ -34442,8 +34478,8 @@ snapshots:
       slash: 3.0.0
       strip-json-comments: 3.1.1
     optionalDependencies:
-      '@types/node': 18.19.23
-      ts-node: 10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@26.6.12)(typescript@5.5.2)
+      '@types/node': 26.6.12
+      ts-node: 10.9.2(@swc/core@1.16.30(@swc/helpers@0.5.23))(@types/node@18.19.23)(typescript@5.5.2)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -35090,9 +35126,9 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
-      argparse: 3.0.4
+      argparse: 3.0.5
 
   jsbn@0.1.1: {}
 
@@ -35573,7 +35609,7 @@ snapshots:
       '@pinecone-database/pinecone': 2.2.2
       '@qdrant/js-client-rest': 1.18.0(typescript@5.5.2)
       '@types/lodash': 4.17.28
-      '@types/papaparse': 5.3.15
+      '@types/papaparse': 5.5.3
       '@types/pg': 8.11.6
       '@xenova/transformers': 2.17.1(@types/node@18.19.23)
       '@zilliz/milvus2-sdk-node': 2.4.2
@@ -35589,7 +35625,7 @@ snapshots:
       mongodb: 7.9.1(@aws-sdk/credential-providers@3.1002.0)(gcp-metadata@7.0.1)(socks@2.8.11)
       notion-md-crawler: 1.0.0(encoding@0.1.13)
       openai: 6.19.0(ws@8.23.0(bufferutil@4.0.8)(utf-8-validate@6.0.4))(zod@4.6.7)
-      papaparse: 5.7.1
+      papaparse: 5.7.2
       pathe: 1.1.2
       pdf2json: 3.0.5
       pg: 8.11.5
@@ -36681,7 +36717,7 @@ snapshots:
 
   node-releases@2.0.65: {}
 
-  node-releases@2.0.70: {}
+  node-releases@2.0.71: {}
 
   nodemon@3.1.14:
     dependencies:
@@ -37094,7 +37130,7 @@ snapshots:
 
   pako@1.0.11: {}
 
-  papaparse@5.7.1: {}
+  papaparse@5.7.2: {}
 
   param-case@3.0.4:
     dependencies:
@@ -39734,7 +39770,9 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  srt-parser-2@1.2.3: {}
+  srt-parser-2@1.2.5:
+    dependencies:
+      yargs: 17.7.3
 
   ssh2@1.16.0:
     dependencies:
@@ -39880,7 +39918,7 @@ snapshots:
     dependencies:
       eastasianwidth: 0.2.0
       emoji-regex: 9.2.2
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
 
   string.prototype.includes@2.0.1:
     dependencies:
@@ -39971,6 +40009,10 @@ snapshots:
   strip-ansi@7.1.0:
     dependencies:
       ansi-regex: 6.0.1
+
+  strip-ansi@7.2.0:
+    dependencies:
+      ansi-regex: 6.6.0
 
   strip-bom@3.0.0: {}
 
@@ -40078,9 +40120,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  supergateway@3.0.1(@cfworker/json-schema@4.1.9)(bufferutil@4.0.8)(utf-8-validate@6.0.4):
+  supergateway@3.0.1(@cfworker/json-schema@4.2.0)(bufferutil@4.0.8)(utf-8-validate@6.0.4):
     dependencies:
-      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.1.9)(zod@4.6.7)
+      '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
       body-parser: 2.4.0
       cors: 2.8.5
       express: 4.21.2
@@ -40931,7 +40973,7 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  update-browserslist-db@1.4.0(browserslist@4.30.0):
+  update-browserslist-db@1.4.1(browserslist@4.30.0):
     dependencies:
       browserslist: 4.30.0
       escalade: 3.2.0
@@ -41902,7 +41944,7 @@ snapshots:
   yargs@17.7.1:
     dependencies:
       cliui: 8.0.1
-      escalade: 3.1.2
+      escalade: 3.2.0
       get-caller-file: 2.0.5
       require-directory: 2.1.1
       string-width: 4.2.3
