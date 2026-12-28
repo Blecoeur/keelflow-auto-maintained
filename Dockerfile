@@ -3,12 +3,15 @@
 #   docker run -d -p 3000:3000 -v ~/.keelflow:/home/node/.keelflow keelflow
 # An existing Flowise volume works too: -v ~/.flowise:/home/node/.flowise
 
-# Pinned by digest: node:24-alpine manifest list sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
-# NOTE: must stay the *alpine* variant — the image uses apk. A digest bump that
-# resolves to the default (bookworm) node:24 image breaks the build (apk: not found).
+# Pinned by digest WITH the tag: node:24-alpine manifest list
+# sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+# NOTE: must stay the *alpine* variant — the image uses apk. The tag is required
+# so Dependabot tracks node:24-alpine; an untagged `node@sha256:…` pin makes it
+# track node:latest (bookworm), which breaks the build (apk: not found) — that
+# is what the 2026-12-23 digest bump did.
 
 # ---------- build ----------
-FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 
 RUN apk add --no-cache libc6-compat python3 make g++ build-base cairo-dev pango-dev git && \
     npm install -g pnpm@10.26.0
@@ -29,7 +32,7 @@ RUN pnpm install --frozen-lockfile && \
     rm -rf /app/src /app/test
 
 # ---------- runtime ----------
-FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 # chromium for the Puppeteer/Playwright document loaders; cairo/pango for canvas
 RUN apk add --no-cache libc6-compat chromium curl cairo pango
