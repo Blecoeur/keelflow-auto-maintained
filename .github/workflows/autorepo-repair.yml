@@ -113,7 +113,7 @@ jobs:
                   name: repair-pr-${{ inputs.pr }}-${{ github.run_attempt }}
                   path: patch
             - name: Apply the patch in place on the original PR branch (no repair PR)
-              uses: Blecoeur/autorepo/apply@5ffe1c101e4de1733e31da6c2fd0388638a7e4f8 # v1
+              uses: Blecoeur/autorepo/apply@e69f98f34786999c2a42a5a00c7ab1ccea77fc09 # v1
               with:
                   pr: ${{ inputs.pr }}
                   head: ${{ inputs.head }}
